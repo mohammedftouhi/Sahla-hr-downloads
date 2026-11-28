@@ -11,8 +11,21 @@
 <meta property="og:url" content="https://hr.sahla-sa.com/lifetime/">
 <meta property="og:title" content="سهلة HR — النسخة الدائمة: ادفع مرة وحدة والبرنامج لك للأبد">
 <meta property="og:description" content="حضور وانصراف، رواتب، إجازات، نهاية خدمة، وإيميل تلقائي للموظف إذا تأخر أو غاب — على جهازك بدون إنترنت.">
-<meta property="og:image" content="https://hr.sahla-sa.com/img/dashboard-d.webp">
+<meta property="og:image" content="https://hr.sahla-sa.com/lifetime/assets/og-lifetime.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="سهلة HR النسخة الدائمة: ادفع مرة وحدة والبرنامج لك للأبد">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hr.sahla-sa.com/lifetime/assets/og-lifetime.jpg">
 <meta name="theme-color" content="#15181c">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18372197410"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18372197410');gtag('config','G-LLQ7YV73QL');</script>
+<script>
+/* بكسل ميتا: يُضاف رقم البكسل هنا بعد موافقة محمد. فارغ = ما يتحمّل البكسل */
+window.META_PIXEL_ID='';
+if(window.META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',window.META_PIXEL_ID);fbq('track','PageView');}
+</script>
 <link rel="icon" href="/img/icon-192.png">
 <link rel="preload" href="assets/Dubai-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/Dubai-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -236,6 +249,7 @@ h2{font-size:38px;line-height:1.3;margin:6px 0 12px}
 .plan .ticks li.hl{color:var(--tx)}
 .plan .ticks li.hl b{color:var(--warn)}
 .plan .btn{width:100%}
+.plan .try{margin-top:10px;min-height:46px;font-size:16px}
 .plan .after{margin-top:12px;text-align:center;color:var(--tx3);font-size:14px}
 .terms{max-width:920px;margin:22px auto 0;color:var(--tx3);font-size:14px;text-align:center}
 
@@ -243,8 +257,8 @@ h2{font-size:38px;line-height:1.3;margin:6px 0 12px}
 .forever{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;max-width:920px;margin:0 auto;background:linear-gradient(135deg,rgba(60,207,142,.12),rgba(0,184,255,.06));border:1px solid rgba(60,207,142,.35);border-radius:20px;padding:30px}
 .forever .ico{width:64px;height:64px;border-radius:18px;background:rgba(60,207,142,.15);color:var(--ok)}
 .forever .ico svg{width:34px;height:34px}
-.forever.in .ico svg path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw 1.6s .2s var(--ease) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
+.forever.in .ico{animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(60,207,142,.35)}50%{box-shadow:0 0 0 12px rgba(60,207,142,0)}}
 .forever h3{margin:0 0 6px;font-size:24px}
 .forever p{margin:0;color:var(--tx2)}
 .timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:920px;margin:22px auto 0}
@@ -287,7 +301,8 @@ dialog[open]{animation:pop .45s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}
 dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
 .dlg{padding:26px;position:relative}
-.dlg h3{margin:0 0 4px;font-size:22px}
+.dlg h3{margin:0 0 4px;font-size:22px;padding-left:46px;line-height:1.45}
+.done h3{padding-left:0}
 .dlg>p{margin:0 0 18px;color:var(--tx2);font-size:15px}
 .dl{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;transition:border-color .2s,transform .2s var(--ease)}
 .dl:hover{border-color:var(--blue);transform:translateX(-4px)}
@@ -297,6 +312,46 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
 .dl .go{margin-inline-start:auto;color:var(--blue);font-weight:700;font-size:15px;white-space:nowrap}
 .dlg .note{font-size:14px;color:var(--tx3);margin:14px 0 0}
 .x{position:absolute;top:12px;left:12px;background:var(--card);border:1px solid var(--line);color:var(--tx);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:20px;font-family:inherit}
+
+
+/* lead form */
+.dsub{margin:0 0 16px;color:var(--tx2);font-size:15px;line-height:1.6}
+.eds{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.eds legend{font-size:14px;color:var(--tx2);margin-bottom:6px;padding:0}
+.ed{position:relative;display:flex;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;transition:border-color .2s,background .2s}
+.ed input{position:absolute;opacity:0;pointer-events:none}
+.ed .ico{width:38px;height:38px;flex:none}.ed .ico svg{width:20px;height:20px}
+.ed b{display:block;font-size:15px;line-height:1.3}.ed small{display:block;color:var(--tx3);font-size:12.5px;line-height:1.4}
+.ed:has(input:checked){border-color:var(--blue);background:rgba(0,184,255,.08)}
+.ed:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
+.fl{display:block;font-size:14px;color:var(--tx2);margin-bottom:10px}
+.fl small{color:var(--tx3)}
+.fl input,.fl select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px;transition:border-color .2s,box-shadow .2s}
+.fl input:focus,.fl select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,184,255,.15)}
+.fl input[dir=ltr]{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{min-height:22px;margin:2px 0 6px;color:var(--bad);font-size:14px}
+.go{width:100%}
+.go[disabled]{opacity:.75;cursor:wait}
+.alt-wa{display:block;text-align:center;margin:12px 0 4px;color:var(--wa);font-weight:500;font-size:15px}
+.priv{font-size:13px;color:var(--tx3);margin:8px 0 0;line-height:1.6;text-align:center}
+.priv a{color:var(--blue)}
+.done{text-align:center}
+.done .ok{width:56px;height:56px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:rgba(60,207,142,.15);color:var(--ok);animation:pop .5s var(--ease)}
+.done .ok svg{width:30px;height:30px}
+.done h3{font-size:19px;line-height:1.5;margin:0 0 12px}
+.win{background:#0b5cad;color:#fff;border-radius:10px;padding:14px 16px;text-align:left;margin:0 0 12px;font-family:"Segoe UI",Tahoma,sans-serif}
+.win b{font-size:15px}.win p{margin:4px 0 6px;font-size:12px;opacity:.9;line-height:1.5}
+.win .lnk{font-size:12px;text-decoration:underline;outline:2px solid var(--warn);outline-offset:3px;border-radius:2px}
+.win .wb{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.win .wb span{font-size:12px;border:1px solid rgba(255,255,255,.6);padding:4px 12px}
+.win .wb .hl{outline:2px solid var(--warn);outline-offset:2px}
+.sst{display:flex;gap:10px;align-items:center;text-align:right;margin:6px 0}
+.sst span{width:26px;height:26px;border-radius:50%;background:var(--blue);color:var(--on-blue);display:grid;place-items:center;font-weight:700;flex:none;font-size:14px}
+.sst p{margin:0;font-size:15px;color:var(--tx2)}
+.linkbox{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--tx2);word-break:break-all;margin:0 0 12px;text-align:left}
+dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
+@media (max-width:640px){.eds{grid-template-columns:1fr}.dlg{padding:22px 18px}}
 
 /* fab */
 .fab{position:fixed;bottom:0;inset-inline:0;z-index:30;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(21,24,28,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .45s var(--ease)}
@@ -401,7 +456,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
       <h1>ادفع <em>مرة وحدة</em><br>والبرنامج لك للأبد</h1>
       <p class="lead">برنامج شؤون موظفين وحضور ورواتب يشتغل على جهازك أو سيرفرك بدون إنترنت. <b>وكل موظف يوصله إيميل تلقائي إذا تأخر أو غاب</b>، بدون ما تتابع بنفسك.</p>
       <div class="cta">
-        <button class="btn btn-blue js-dl" type="button"><svg><use href="#dl"/></svg>حمّل التجربة المجانية 14 يوم</button>
+        <button class="btn btn-blue js-dl" type="button" data-mob="أرسل لي رابط التحميل"><svg><use href="#dl"/></svg><span class="lbl">حمّل التجربة المجانية 14 يوم</span></button>
         <a class="btn btn-ghost" href="#pricing">شوف الأسعار</a>
       </div>
       <div class="mini">
@@ -568,6 +623,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
           <li>تثبيت وتفعيل عن بُعد مجاناً</li>
         </ul>
         <a class="btn btn-blue js-wa" data-msg="السلام عليكم، أبي أشتري سهلة HR — نسخة الكمبيوتر (1,999 ريال)" href="#"><svg><use href="#wa"/></svg>اطلب نسخة الكمبيوتر</a>
+        <button class="btn btn-ghost js-dl try" type="button" data-ed="desktop" data-mob="أرسل لي رابط تجربة الكمبيوتر"><span class="lbl">جرّب نسخة الكمبيوتر 14 يوم</span></button>
         <div class="after">تجديد الدعم بعد 180 يوم اختياري: 499 ريال سنوياً</div>
       </div>
       <div class="plan hot spot rv" style="--d:2">
@@ -584,6 +640,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
           <li>تثبيت وتفعيل عن بُعد مجاناً</li>
         </ul>
         <a class="btn btn-blue js-wa" data-msg="السلام عليكم، أبي أشتري سهلة HR — نسخة السيرفر (2,499 ريال)" href="#"><svg><use href="#wa"/></svg>اطلب نسخة السيرفر</a>
+        <button class="btn btn-ghost js-dl try" type="button" data-ed="server" data-mob="أرسل لي رابط تجربة السيرفر"><span class="lbl">جرّب نسخة السيرفر 14 يوم</span></button>
         <div class="after">تجديد الدعم بعد 180 يوم اختياري: 699 ريال سنوياً</div>
       </div>
     </div>
@@ -622,7 +679,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
       <div class="step rv" style="--d:4"><h3>نفعّل لك</h3><p>رقم الترخيص يوصلك خلال يوم عمل من الدفع.</p></div>
     </div>
     <div class="cta rv" style="justify-content:center;margin-top:30px">
-      <button class="btn btn-blue js-dl" type="button"><svg><use href="#dl"/></svg>حمّل التجربة المجانية</button>
+      <button class="btn btn-blue js-dl" type="button" data-mob="أرسل لي رابط التحميل"><svg><use href="#dl"/></svg><span class="lbl">حمّل التجربة المجانية</span></button>
     </div>
   </div>
 </section>
@@ -637,7 +694,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
       <details class="rv"><summary>وش الفرق بين نسخة الكمبيوتر والسيرفر؟</summary><p>نسخة الكمبيوتر على جهاز واحد وحتى 200 موظف. نسخة السيرفر تُستخدم من أي جهاز على شبكة المنشأة بعدد مستخدمين غير محدود، وحتى 500 موظف. والنسختين فيها تنبيهات الإيميل.</p></details>
       <details class="rv"><summary>لو زاد عدد موظفيني عن 200؟</summary><p>تقدر تترقى من نسخة الكمبيوتر إلى السيرفر وتدفع الفرق بس (500 ريال).</p></details>
       <details class="rv"><summary>يشتغل مع جهاز البصمة اللي عندي؟</summary><p>البرنامج يسحب الحضور من أجهزة البصمة على نفس الشبكة مثل ZKTeco، ويقدر يستورد ملف بصمات. جرّبه 14 يوم على جهازك وتأكد بنفسك.</p></details>
-      <details class="rv"><summary>هل فيه بصمة من الجوال؟</summary><p>النسخة الدائمة ما تشمل البصمة من الجوال ولا مطابقة الوجه. إذا احتجتها نحولك لباقات الاشتراك ونخصم لك جزء من المبلغ المدفوع.</p></details>
+      <details class="rv"><summary>هل فيه بصمة من الجوال؟</summary><p>النسخة الدائمة ما تشمل البصمة من الجوال ولا مطابقة الوجه. إذا احتجتها تقدر تنتقل لباقات الاشتراك مع خصم من المبلغ المدفوع، ويُحدد مقدار الخصم كتابياً عند الطلب.</p></details>
       <details class="rv"><summary>عندي فروع في مدن ثانية؟</summary><p>ربط الفروع البعيدة عبر الإنترنت إضافة مدفوعة. تواصل معنا ونعطيك التفاصيل.</p></details>
       <details class="rv"><summary>كيف أدفع وأستلم الترخيص؟</summary><p>تواصل معنا على الواتساب، ترسل رقم التثبيت ويوصلك رقم الترخيص خلال يوم عمل من الدفع، مع جلسة تثبيت وتفعيل عن بُعد مجاناً.</p></details>
     </div>
@@ -650,7 +707,7 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
     <h2 class="rv">برنامجك. بياناتك. للأبد.</h2>
     <p class="sub rv" style="--d:1;margin-inline:auto">جرّبه 14 يوم مجاناً، أو كلّمنا على الواتساب ونجاوب على أسئلتك.</p>
     <div class="cta rv" style="--d:2">
-      <button class="btn btn-blue js-dl" type="button"><svg><use href="#dl"/></svg>حمّل التجربة المجانية</button>
+      <button class="btn btn-blue js-dl" type="button" data-mob="أرسل لي رابط التحميل"><svg><use href="#dl"/></svg><span class="lbl">حمّل التجربة المجانية</span></button>
       <a class="btn btn-wa js-wa" data-msg="السلام عليكم، جاي من صفحة النسخة الدائمة لسهلة HR وأبي أستفسر" href="#"><svg><use href="#wa"/></svg>تواصل واتساب</a>
     </div>
   </div>
@@ -665,26 +722,59 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
 </footer>
 
 <div class="fab" id="fab">
-  <button class="btn btn-blue js-dl" type="button"><svg><use href="#dl"/></svg>جرّب مجاناً</button>
+  <button class="btn btn-blue js-dl" type="button" data-mob="رابط التحميل"><svg><use href="#dl"/></svg><span class="lbl">جرّب مجاناً</span></button>
   <a class="btn btn-wa js-wa" data-msg="السلام عليكم، جاي من صفحة النسخة الدائمة لسهلة HR وأبي أستفسر" href="#"><svg><use href="#wa"/></svg>واتساب</a>
 </div>
 
 <dialog id="dlg" aria-labelledby="dlgT">
   <div class="dlg">
-    <button class="x" type="button" aria-label="إغلاق" onclick="this.closest('dialog').close()">×</button>
-    <h3 id="dlgT">حمّل التجربة المجانية</h3>
-    <p>14 يوم بكل مزايا النسخة الدائمة، مع تنبيهات الإيميل. اختر النسخة اللي تناسبك:</p>
-    <a class="dl" href="https://hr.sahla-sa.com/download/lifetime/Sahla-HR-Lifetime-Desktop-Setup.exe" download>
-      <div class="ico"><svg><use href="#pc"/></svg></div>
-      <div><b>نسخة الكمبيوتر</b><small>جهاز واحد · حتى 200 موظف · ويندوز · 24 م.ب</small></div>
-      <span class="go">تحميل ↓</span>
-    </a>
-    <a class="dl" href="https://hr.sahla-sa.com/download/lifetime/Sahla-HR-Lifetime-Server-Setup.exe" download>
-      <div class="ico"><svg><use href="#srv"/></svg></div>
-      <div><b>نسخة السيرفر</b><small>كل أجهزة الشبكة · حتى 500 موظف · ويندوز · 24 م.ب</small></div>
-      <span class="go">تحميل ↓</span>
-    </a>
-    <p class="note">ويندوز قد يعرض تنبيه لأي برنامج جديد: اضغط «More info» ثم «Run anyway». بعد التثبيت يظهر لك «رقم التثبيت»، أرسله لنا على الواتساب لما تقرر تشتري.</p>
+    <button class="x" type="button" aria-label="إغلاق" data-close>×</button>
+    <form id="lf" novalidate>
+      <h3 id="dlgT">حمّل التجربة المجانية 14 يوم</h3>
+      <p class="dsub" id="dsub">اكتب اسمك ورقم الواتساب ويبدأ التحميل مباشرة، ونرسل لك رابط المساعدة بالتثبيت.</p>
+      <fieldset class="eds">
+        <legend>اختر النسخة</legend>
+        <label class="ed"><input type="radio" name="ed" value="desktop" checked><span class="ico"><svg><use href="#pc"/></svg></span><span><b>نسخة الكمبيوتر</b><small>جهاز واحد · حتى 200 موظف</small></span></label>
+        <label class="ed"><input type="radio" name="ed" value="server"><span class="ico"><svg><use href="#srv"/></svg></span><span><b>نسخة السيرفر</b><small>كل أجهزة الشبكة · حتى 500 موظف</small></span></label>
+      </fieldset>
+      <label class="fl">الاسم<input name="name" autocomplete="name" required maxlength="80"></label>
+      <label class="fl">رقم الواتساب<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" required maxlength="20" dir="ltr"></label>
+      <div class="two">
+        <label class="fl"><span>اسم المنشأة <small>(اختياري)</small></span><input name="company" autocomplete="organization" maxlength="100"></label>
+        <label class="fl"><span>عدد الموظفين <small>(اختياري)</small></span><select name="size"><option value="">—</option><option>حتى 50</option><option>51 – 200</option><option>201 – 500</option><option>أكثر من 500</option></select></label>
+      </div>
+      <span aria-hidden="true" style="position:absolute;top:0;right:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none"><input name="hpx_f2" tabindex="-1" autocomplete="new-password"></span>
+      <p class="err" id="lerr" role="alert"></p>
+      <button class="btn btn-blue go" type="submit" id="lgo"><svg><use href="#dl"/></svg><span>حمّل البرنامج الآن</span></button>
+      <a class="alt-wa js-wa" data-msg="السلام عليكم، أبي رابط تجربة سهلة HR — النسخة الدائمة" href="#">أو كلّمنا على الواتساب ←</a>
+      <p class="priv">بياناتك ما تُشارك مع أي جهة، ونستخدمها للتواصل معك بخصوص البرنامج فقط.</p>
+    </form>
+
+    <div class="done" id="doneDesk" hidden>
+      <div class="ok"><svg><use href="#ck"/></svg></div>
+      <h3 id="dDeskT">بدأ التحميل ✓ — وإذا طلع لك تحذير ويندوز الأزرق:</h3>
+      <div class="win" aria-hidden="true" dir="ltr">
+        <b>Windows protected your PC</b>
+        <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting…</p>
+        <span class="lnk">More info</span>
+        <div class="wb"><span class="hl">Run anyway</span><span>Don't run</span></div>
+      </div>
+      <div class="sst"><span>1</span><p>اضغط <b>«مزيد من المعلومات» More info</b></p></div>
+      <div class="sst"><span>2</span><p>اضغط <b>«تشغيل على أي حال» Run anyway</b> ويكمل التثبيت عادي.</p></div>
+      <p class="priv">هذا تنبيه يطلع لأي برنامج جديد ما انتشر كثير، مو لأن فيه مشكلة. ولو المتصفح قال إن الملف «غير شائع»، اختر «الاحتفاظ» Keep. التحميل ما بدأ؟ <a id="again" href="#">اضغط هنا</a>.</p>
+      <button class="btn btn-blue go" type="button" data-close>تمام</button>
+    </div>
+
+    <div class="done" id="doneMob" hidden>
+      <div class="ok"><svg><use href="#ck"/></svg></div>
+      <h3 id="dMobT">تم! بنرسل لك رابط التحميل على الواتساب، افتحه من الكمبيوتر اللي بتشغّل عليه البرنامج.</h3>
+      <span id="mlink" hidden></span>
+      <div style="height:6px"></div>
+      <div class="two">
+        <button class="btn btn-ghost" type="button" id="copy"><span>انسخ الرابط</span></button>
+        <a class="btn btn-wa js-wa" id="mwa" data-msg="السلام عليكم، سجلت في صفحة النسخة الدائمة وأبي رابط التحميل" href="#"><svg><use href="#wa"/></svg>واتساب</a>
+      </div>
+    </div>
   </div>
 </dialog>
 
@@ -695,12 +785,85 @@ dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
     a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg||'');
     a.target='_blank';a.rel='noopener';
   });
-  /* download dialog */
-  var dlg=document.getElementById('dlg');
-  document.querySelectorAll('.js-dl').forEach(function(b){
-    b.addEventListener('click',function(){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); });
+  /* ===== lead form before download ===== */
+  var LEADS='https://script.google.com/macros/s/AKfycbydzDJ4b7MGnmaVyrxQ_no8mS-X4ZrJCus6GuxcVVTvnE1DZShqfd2Y6lZS1p_WNz4mrw/exec';
+  /* تحويل قوقل الخاص بحملة الدائمة: يُضاف هنا بعد إنشائه والموافقة عليه (مثال 'AW-18372197410/XXXX'). فارغ = ما يُرسل تحويل إعلاني */
+  var LIFETIME_AW='';
+  var DL={desktop:'https://hr.sahla-sa.com/download/lifetime/Sahla-HR-Lifetime-Desktop-Setup.exe',server:'https://hr.sahla-sa.com/download/lifetime/Sahla-HR-Lifetime-Server-Setup.exe'};
+  var EDN={desktop:'النسخة الدائمة — كمبيوتر',server:'النسخة الدائمة — سيرفر'};
+  var MOB=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+  function srcTag(){ var q=new URLSearchParams(location.search).get('src'); try{ if(q) sessionStorage.setItem('src',q); return q||sessionStorage.getItem('src')||''; }catch(e){ return q||''; } }
+  srcTag();
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var dlg=document.getElementById('dlg'), f=document.getElementById('lf'), err=document.getElementById('lerr'), go=document.getElementById('lgo'),
+      dDesk=document.getElementById('doneDesk'), dMob=document.getElementById('doneMob');
+  var goTxt=go.querySelector('span');
+  if(MOB){
+    document.getElementById('dlgT').textContent='البرنامج يشتغل على كمبيوتر ويندوز';
+    document.getElementById('dsub').textContent='اكتب اسمك ورقم الواتساب، ونرسل لك رابط التحميل تفتحه من الكمبيوتر.';
+    goTxt.textContent='أرسل لي رابط التحميل';
+    document.querySelectorAll('.js-dl').forEach(function(b){ var t=b.querySelector('.lbl'); if(t) t.textContent=b.dataset.mob||'أرسل لي رابط التحميل'; });
+  }
+  function normPhone(v){ return String(v||'').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/[^\d+]/g,''); }
+  function validPhone(d){ return /^(05\d{8}|5\d{8}|\+9665\d{8}|009665\d{8})$/.test(d); }
+  function edSel(){ var r=f.querySelector('input[name=ed]:checked'); return r?r.value:'desktop'; }
+  function show(which){ f.hidden=which!=='form'; dDesk.hidden=which!=='desk'; dMob.hidden=which!=='mob';
+    dlg.setAttribute('aria-labelledby',which==='form'?'dlgT':which==='desk'?'dDeskT':'dMobT'); }
+  function open(ed){
+    var saved=store.get('hr-lt-lead'); if(saved){ try{ var o=JSON.parse(saved); f.name.value=o.name||''; f.phone.value=o.phone||''; f.company.value=o.company||''; f.size.value=o.size||''; }catch(x){} }
+    if(ed){ var r=f.querySelector('input[name=ed][value='+ed+']'); if(r) r.checked=true; }
+    err.textContent=''; go.disabled=false; goTxt.textContent=MOB?'أرسل لي رابط التحميل':'حمّل البرنامج الآن'; show('form');
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    setTimeout(function(){ (f.name.value?f.phone:f.name).focus(); },40);
+    try{ gtag('event','lifetime_form_open',{send_to:'G-LLQ7YV73QL'}); }catch(x){}
+  }
+  document.querySelectorAll('.js-dl').forEach(function(b){ b.addEventListener('click',function(){ open(b.dataset.ed); }); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg||e.target.closest('[data-close]')) dlg.close(); });
+  /* delivery that survives slow networks: beacon first, then keepalive fetch, else queue and retry on next visit */
+  var QK='hr-lt-queue';
+  function q(){ try{return JSON.parse(store.get(QK)||'[]')}catch(e){return[]} }
+  function sendOne(d){
+    var body=new URLSearchParams(d);
+    try{ if(navigator.sendBeacon && navigator.sendBeacon(LEADS,body)) return Promise.resolve(true); }catch(x){}
+    return fetch(LEADS,{method:'POST',mode:'no-cors',keepalive:true,body:body}).then(function(){return true},function(){return false});
+  }
+  function flush(){ var items=q(); if(!items.length) return; store.set(QK,'[]');
+    items.forEach(function(d){ sendOne(d).then(function(ok){ if(!ok){ var l=q(); l.push(d); store.set(QK,JSON.stringify(l)); } }); }); }
+  addEventListener('online',flush); setTimeout(flush,1500);
+  function startDl(url){ var a=document.createElement('a'); a.href=url; a.setAttribute('download',''); document.body.appendChild(a); a.click(); a.remove(); }
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.textContent='';
+    var name=f.name.value.trim(), phone=normPhone(f.phone.value), ed=edSel();
+    if(name.length<2){ err.textContent='اكتب اسمك.'; f.name.focus(); return; }
+    if(!validPhone(phone)){ err.textContent='اكتب رقم واتساب سعودي صحيح، مثل 05xxxxxxxx'; f.phone.focus(); return; }
+    go.disabled=true; goTxt.textContent=MOB?'جاري الإرسال…':'جاري التحميل…';
+    var src=srcTag();
+    var data={name:name,phone:phone,company:f.company.value.trim(),size:f.size.value,edition:EDN[ed]+(MOB?' (جوال)':''),page:'hr.sahla-sa.com/lifetime'+(src?' ← '+src:'')};
+    store.set('hr-lt-lead',JSON.stringify({name:name,phone:f.phone.value,company:data.company,size:data.size}));
+    var bot=!!(f.hpx_f2&&f.hpx_f2.value); if(bot) data.flag='hp';
+    sendOne(data).then(function(ok){ if(!ok){ var l=q(); l.push(data); store.set(QK,JSON.stringify(l)); } });
+    if(!bot){
+      try{ gtag('event','lifetime_lead',{send_to:'G-LLQ7YV73QL',edition:ed,device:MOB?'mobile':'desktop',src:src||'direct'}); }catch(x){}
+      if(LIFETIME_AW) try{ gtag('event','conversion',{send_to:LIFETIME_AW}); }catch(x){}
+      if(window.META_PIXEL_ID&&window.fbq) try{ fbq('track','Lead',{content_name:EDN[ed],content_category:'Sahla HR Lifetime'}); }catch(x){}
+    }
+    var url=DL[ed];
+    if(MOB){
+      document.getElementById('mlink').textContent=url;
+      var wa=document.getElementById('mwa'); wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، أنا '+name+'، سجلت في صفحة النسخة الدائمة ('+(ed==='server'?'السيرفر':'الكمبيوتر')+') وأبي رابط التحميل');
+      setTimeout(function(){ show('mob'); },350);
+    } else {
+      startDl(url);
+      document.getElementById('again').onclick=function(ev){ ev.preventDefault(); startDl(url); };
+      setTimeout(function(){ show('desk'); },700);
+    }
   });
-  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  document.getElementById('copy').addEventListener('click',function(){
+    var b=this, t=document.getElementById('mlink').textContent;
+    function ok(){ b.querySelector('span').textContent='تم النسخ ✓'; setTimeout(function(){b.querySelector('span').textContent='انسخ الرابط'},2000); }
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(ok,function(){ fallback(); }); else fallback();
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');ok();}catch(x){} ta.remove(); }
+  });
   /* tabs */
   var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
   function sel(t,anim){
