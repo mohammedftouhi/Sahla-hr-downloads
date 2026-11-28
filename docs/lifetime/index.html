@@ -622,7 +622,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
           <li>دعم وتحديثات مجانية 180 يوم</li>
           <li>تثبيت وتفعيل عن بُعد مجاناً</li>
         </ul>
-        <a class="btn btn-blue js-wa" data-msg="السلام عليكم، أبي أشتري سهلة HR — نسخة الكمبيوتر (1,999 ريال)" href="#"><svg><use href="#wa"/></svg>اطلب نسخة الكمبيوتر</a>
+        <a class="btn btn-blue js-buy" data-ed="desktop" href="https://sahla-sa.com/payment/p508964949" target="_blank" rel="noopener"><svg><use href="#cash"/></svg>اشترِ نسخة الكمبيوتر</a>
         <button class="btn btn-ghost js-dl try" type="button" data-ed="desktop" data-mob="أرسل لي رابط تجربة الكمبيوتر"><span class="lbl">جرّب نسخة الكمبيوتر 14 يوم</span></button>
         <div class="after">تجديد الدعم بعد 180 يوم اختياري: 499 ريال سنوياً</div>
       </div>
@@ -639,7 +639,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
           <li>دعم وتحديثات مجانية 180 يوم</li>
           <li>تثبيت وتفعيل عن بُعد مجاناً</li>
         </ul>
-        <a class="btn btn-blue js-wa" data-msg="السلام عليكم، أبي أشتري سهلة HR — نسخة السيرفر (2,499 ريال)" href="#"><svg><use href="#wa"/></svg>اطلب نسخة السيرفر</a>
+        <a class="btn btn-blue js-buy" data-ed="server" href="https://sahla-sa.com/payment/p1260401896" target="_blank" rel="noopener"><svg><use href="#cash"/></svg>اشترِ نسخة السيرفر</a>
         <button class="btn btn-ghost js-dl try" type="button" data-ed="server" data-mob="أرسل لي رابط تجربة السيرفر"><span class="lbl">جرّب نسخة السيرفر 14 يوم</span></button>
         <div class="after">تجديد الدعم بعد 180 يوم اختياري: 699 ريال سنوياً</div>
       </div>
@@ -785,6 +785,7 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
     a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg||'');
     a.target='_blank';a.rel='noopener';
   });
+  document.querySelectorAll('.js-buy').forEach(function(a){ a.addEventListener('click',function(){ try{ gtag('event','begin_checkout',{send_to:'G-LLQ7YV73QL',items:[{item_name:a.dataset.ed}]}); }catch(x){} try{ if(window.fbq) fbq('track','InitiateCheckout',{content_name:a.dataset.ed}); }catch(x){} }); });
   /* ===== lead form before download ===== */
   var LEADS='https://script.google.com/macros/s/AKfycbydzDJ4b7MGnmaVyrxQ_no8mS-X4ZrJCus6GuxcVVTvnE1DZShqfd2Y6lZS1p_WNz4mrw/exec';
   /* تحويل قوقل الخاص بحملة الدائمة: يُضاف هنا بعد إنشائه والموافقة عليه (مثال 'AW-18372197410/XXXX'). فارغ = ما يُرسل تحويل إعلاني */
