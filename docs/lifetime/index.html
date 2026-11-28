@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سهلة HR — النسخة الدائمة | ادفع مرة وحدة والبرنامج لك للأبد</title>
+<meta name="description" content="برنامج شؤون موظفين وحضور ورواتب يشتغل على جهازك أو سيرفرك بدون إنترنت، ويرسل للموظف إيميل تلقائي إذا تأخر أو غاب. ادفع مرة وحدة: نسخة الكمبيوتر 1,999 ريال ونسخة السيرفر 2,499 ريال. جرّبه مجاناً 14 يوم.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hr.sahla-sa.com/lifetime/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hr.sahla-sa.com/lifetime/">
+<meta property="og:title" content="سهلة HR — النسخة الدائمة: ادفع مرة وحدة والبرنامج لك للأبد">
+<meta property="og:description" content="حضور وانصراف، رواتب، إجازات، نهاية خدمة، وإيميل تلقائي للموظف إذا تأخر أو غاب — على جهازك بدون إنترنت.">
+<meta property="og:image" content="https://hr.sahla-sa.com/img/dashboard-d.webp">
+<meta name="theme-color" content="#15181c">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="preload" href="assets/Dubai-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Dubai-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Dubai;src:url(assets/Dubai-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Dubai;src:url(assets/Dubai-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Dubai;src:url(assets/Dubai-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --blue:#00b8ff;--on-blue:#03131d;--bg:#15181c;--bg2:#191d22;--card:#1f242a;--card2:#262c33;--line:#2f363e;
+  --tx:#eef2f6;--tx2:#a6aeb8;--tx3:#7f8893;--ok:#3ccf8e;--warn:#ffb547;--wa:#25d366;--bad:#ff6b6b;
+  --r:16px;--wrap:1160px;--ease:cubic-bezier(.2,.8,.2,1)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Dubai,Tahoma,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+::selection{background:var(--blue);color:var(--on-blue)}
+
+/* progress */
+.progress{position:fixed;top:0;right:0;left:0;height:3px;z-index:50;background:linear-gradient(270deg,var(--blue),#7fe0ff);transform-origin:right;transform:scaleX(0)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.rv.in{opacity:1;transform:none}
+.rv-l{transform:translateX(-40px)}.rv-r{transform:translateX(40px)}.rv-s{transform:scale(.94)}
+.rv-l.in,.rv-r.in,.rv-s.in{transform:none}
+
+/* buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-weight:700;font-size:17px;border-radius:12px;padding:13px 22px;border:0;cursor:pointer;transition:transform .2s var(--ease),box-shadow .25s,filter .2s;white-space:nowrap;min-height:50px}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn-blue{background:var(--blue);color:var(--on-blue);box-shadow:0 10px 30px -10px rgba(0,184,255,.7)}
+.btn-blue:hover{box-shadow:0 16px 40px -10px rgba(0,184,255,.85)}
+.btn-blue:after{content:"";position:absolute;top:0;bottom:0;width:60%;right:-80%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s 1.5s infinite}
+@keyframes shine{0%{right:-80%}22%,100%{right:130%}}
+.btn-wa{background:var(--wa);color:#04210f;box-shadow:0 10px 30px -12px rgba(37,211,102,.7)}
+.btn-ghost{background:rgba(255,255,255,.02);color:var(--tx);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--blue);background:rgba(0,184,255,.06)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(21,24,28,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
+header.scrolled{background:rgba(21,24,28,.9);border-color:var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;transition:height .3s}
+header.scrolled .wrap{height:60px}
+header img{height:40px;width:auto}
+header nav{display:flex;gap:26px;color:var(--tx2);font-size:15px}
+header nav a{position:relative;padding:4px 0;transition:color .2s}
+header nav a:after{content:"";position:absolute;bottom:0;right:0;left:0;height:2px;background:var(--blue);transform:scaleX(0);transition:transform .3s var(--ease)}
+header nav a:hover{color:var(--tx)}header nav a:hover:after{transform:scaleX(1)}
+header .btn{min-height:42px;padding:8px 16px;font-size:15px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 0 0;isolation:isolate}
+.aurora{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 18s ease-in-out infinite}
+.aurora i:nth-child(1){width:620px;height:620px;background:#00b8ff;opacity:.22;top:-220px;left:-120px}
+.aurora i:nth-child(2){width:460px;height:460px;background:#0a6fc2;opacity:.25;top:120px;right:-160px;animation-delay:-6s}
+.aurora i:nth-child(3){width:320px;height:320px;background:#3ccf8e;opacity:.1;bottom:-120px;left:30%;animation-delay:-12s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,40px) scale(1.08)}66%{transform:translate(-40px,30px) scale(.95)}}
+.grid-bg{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(0,184,255,.1);color:var(--blue);border:1px solid rgba(0,184,255,.3);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:500}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(0,184,255,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(0,184,255,.6)}80%,100%{box-shadow:0 0 0 10px rgba(0,184,255,0)}}
+h1{font-size:52px;line-height:1.25;margin:18px 0 14px;font-weight:700;letter-spacing:-.5px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#7fe0ff,var(--blue),#0a8fd8,#7fe0ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:grad 6s linear infinite}
+@keyframes grad{to{background-position:300% 0}}
+.lead{color:var(--tx2);font-size:19px;margin:0 0 26px;max-width:540px}
+.lead b{color:var(--tx);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.mini{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--tx2);font-size:15px}
+.mini span{display:inline-flex;align-items:center;gap:7px}
+.mini svg{width:18px;height:18px;color:var(--ok)}
+.hero-in>*{opacity:0;transform:translateY(22px);animation:up .9s var(--ease) forwards}
+.hero-in>*:nth-child(2){animation-delay:.1s}.hero-in>*:nth-child(3){animation-delay:.2s}.hero-in>*:nth-child(4){animation-delay:.3s}.hero-in>*:nth-child(5){animation-delay:.4s}
+@keyframes up{to{opacity:1;transform:none}}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.02)}
+.shot .bar{display:flex;gap:6px;padding:10px 12px;background:var(--card2);border-bottom:1px solid var(--line)}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#3a424b}
+.shot .bar i:nth-child(1){background:#ff5f57}.shot .bar i:nth-child(2){background:#febc2e}.shot .bar i:nth-child(3){background:#28c840}
+.hero-visual{position:relative;perspective:1400px;opacity:0;animation:zoomin 1.1s .25s var(--ease) forwards}
+@keyframes zoomin{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.tilt{transition:transform .4s var(--ease);transform-style:preserve-3d;will-change:transform}
+.price-tag{position:absolute;bottom:-18px;right:24px;background:rgba(38,44,51,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:14px;color:var(--tx2);animation:bob 5s ease-in-out infinite}
+.price-tag b{display:block;color:var(--tx);font-size:22px;line-height:1.2}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* hero toast */
+.toast{position:absolute;top:22%;left:-26px;width:300px;max-width:78%;background:rgba(255,255,255,.97);color:#1d2733;border-radius:14px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start;box-shadow:0 22px 50px -12px rgba(0,0,0,.6);transform:translateX(-30px) scale(.9);opacity:0;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.toast.show{opacity:1;transform:none}
+.toast .av{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;background:#0a6fc2}
+.toast .av svg{width:20px;height:20px}
+.toast small{display:block;font-size:12px;color:#6b7c8e;line-height:1.4}
+.toast b{display:block;font-size:14px;line-height:1.45;color:#0b2239}
+.toast span{font-size:12.5px;color:#4a5a6a;line-height:1.5;display:block}
+
+/* strip */
+.strip{border-block:1px solid var(--line);background:rgba(25,29,34,.8);margin-top:64px;backdrop-filter:blur(6px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.strip div{padding:22px 18px;display:flex;gap:12px;align-items:center;border-inline-start:1px solid var(--line)}
+.strip div:first-child{border-inline-start:0}
+.strip svg{width:28px;height:28px;color:var(--blue);flex:none}
+.strip .em svg{color:var(--warn)}
+.strip b{display:block;font-size:16px}
+.strip small{color:var(--tx3);font-size:14px;line-height:1.4;display:block}
+
+/* sections */
+section{padding:92px 0;position:relative}
+.alt{background:var(--bg2)}
+.kicker{display:inline-block;color:var(--blue);font-weight:700;font-size:15px;letter-spacing:.3px}
+h2{font-size:38px;line-height:1.3;margin:6px 0 12px}
+.sub{color:var(--tx2);max-width:660px;margin:0 0 40px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+
+/* ===== EMAIL FEATURE ===== */
+.mail-sec{background:radial-gradient(ellipse 70% 60% at 85% 20%,rgba(0,184,255,.13),transparent 70%),radial-gradient(ellipse 50% 50% at 10% 90%,rgba(255,181,71,.07),transparent 70%),var(--bg2);border-block:1px solid var(--line);overflow:hidden}
+.mail-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,181,71,.12);color:var(--warn);border:1px solid rgba(255,181,71,.35);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:700}
+.mail-badge svg{width:16px;height:16px}
+.mail-grid{display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"head phone" "body phone";column-gap:56px;align-items:center}
+.mail-head{grid-area:head;align-self:end}.mail-body{grid-area:body;align-self:start}.phone-wrap{grid-area:phone}
+.mail-sec h2{font-size:42px}
+.mail-sec h2 em{font-style:normal;color:var(--blue)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:8px;margin:0 0 26px}
+.flow .st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center}
+.flow .st .ico{margin:0 auto 6px}
+.flow .st b{display:block;font-size:15px;line-height:1.4}
+.flow .st small{display:block;color:var(--tx3);font-size:13px;line-height:1.4;margin-top:2px}
+.flow .ar{display:grid;place-items:center;color:var(--blue);width:30px}
+.flow .ar svg{width:22px;height:22px}
+.flow .ar span{display:block;width:30px;height:3px;border-radius:3px;background:linear-gradient(270deg,var(--blue),transparent);position:relative;overflow:hidden}
+.flow .ar span:after{content:"";position:absolute;inset:0;background:#fff;transform:translateX(100%);animation:flowdot 1.8s linear infinite}
+@keyframes flowdot{to{transform:translateX(-100%)}}
+.triggers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trg{display:flex;gap:11px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;transition:border-color .25s,transform .25s var(--ease)}
+.trg:hover{border-color:rgba(0,184,255,.5);transform:translateY(-2px)}
+.trg i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-style:normal}
+.trg i svg{width:18px;height:18px}
+.trg b{display:block;font-size:15px;line-height:1.35}
+.trg small{display:block;color:var(--tx3);font-size:13px;line-height:1.35}
+.t-warn i{background:rgba(255,181,71,.14);color:var(--warn)}
+.t-bad i{background:rgba(255,107,107,.14);color:var(--bad)}
+.t-ok i{background:rgba(60,207,142,.14);color:var(--ok)}
+.t-blue i{background:rgba(0,184,255,.14);color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--tx2);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.chip svg{width:15px;height:15px;color:var(--ok)}
+/* phone */
+.phone-wrap{position:relative;display:flex;justify-content:center}
+.phone-wrap:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(0,184,255,.3),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(10px);animation:glow 5s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+.phone{position:relative;width:340px;max-width:100%;border-radius:44px;padding:12px;background:linear-gradient(145deg,#3a424b,#1a1e23);box-shadow:0 40px 90px -20px rgba(0,0,0,.8),inset 0 0 0 1.5px rgba(255,255,255,.08)}
+.screen{border-radius:34px;overflow:hidden;background:#f4f7fb;color:#1d2733;height:600px;display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#0d0f12;z-index:3}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 4px;font-size:12px;font-weight:700;color:#0b2239;direction:ltr}
+.mhead{padding:10px 18px 8px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #e3ebf3;background:#fff}
+.mhead b{font-size:24px;color:#0b2239;line-height:1.2}
+.mhead small{display:block;color:#6b7c8e;font-size:12px}
+.mhead .cnt{background:#0a6fc2;color:#fff;border-radius:99px;font-size:12px;font-weight:700;padding:1px 9px;min-width:26px;text-align:center;transition:transform .3s}
+.mhead .cnt.bump{transform:scale(1.35)}
+.inbox{flex:1;overflow:hidden;position:relative;padding:8px 10px}
+.mail{background:#fff;border:1px solid #e3ebf3;border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;box-shadow:0 2px 8px rgba(11,34,57,.05);animation:mailin .7s var(--ease) both;position:relative}
+.mail.new:before{content:"";position:absolute;top:14px;right:-5px;width:9px;height:9px;border-radius:50%;background:#0a6fc2}
+@keyframes mailin{from{opacity:0;transform:translateY(-22px) scale(.96);max-height:0;margin-bottom:0;padding-block:0}to{opacity:1;transform:none;max-height:140px}}
+.mail .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff}
+.mail .ic svg{width:18px;height:18px}
+.mail .bd{min-width:0;flex:1}
+.mail .top{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#6b7c8e}
+.mail .from{font-weight:700;color:#0b2239;font-size:12.5px}
+.mail .sj{font-weight:700;font-size:13.5px;color:#0b2239;line-height:1.4;margin-top:1px}
+.mail .pv{font-size:12px;color:#5a6a7a;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail .att{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:11px;color:#0a6fc2;background:#eef7fe;border-radius:6px;padding:1px 7px;font-weight:700}
+.c-warn{background:#f59e0b}.c-bad{background:#ef4444}.c-ok{background:#10b981}.c-blue{background:#0a6fc2}.c-navy{background:#0b2239}
+.email-shot{margin-top:56px}
+.email-shot .cap{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--tx2);font-size:15px}
+.email-shot .cap b{color:var(--tx)}
+.email-shot img{aspect-ratio:16/7.4;object-fit:cover;object-position:top}
+
+/* features with tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tab{font-family:inherit;font-size:15px;font-weight:500;background:var(--card);color:var(--tx2);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;min-height:42px;transition:background .25s,color .25s,border-color .25s,transform .2s}
+.tab:hover{color:var(--tx);border-color:#46505b;transform:translateY(-1px)}
+.tab[aria-selected=true]{background:var(--blue);color:var(--on-blue);border-color:var(--blue);font-weight:700;box-shadow:0 8px 24px -10px rgba(0,184,255,.8)}
+.panel{display:grid;grid-template-columns:.9fr 1.6fr;gap:36px;align-items:center}
+.panel[hidden]{display:none}
+.panel.anim .txt{animation:pin-t .6s var(--ease) both}
+.panel.anim .shot{animation:pin-s .7s var(--ease) both}
+@keyframes pin-t{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes pin-s{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.panel h3{font-size:26px;margin:0 0 8px;line-height:1.35}
+.panel p{color:var(--tx2);margin:0 0 14px}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{position:relative;padding-inline-start:28px;margin:7px 0}
+.ticks li:before{content:"";position:absolute;inset-inline-start:0;top:9px;width:18px;height:18px;border-radius:50%;background:rgba(60,207,142,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233ccf8e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* spotlight cards */
+.spot{position:relative;isolation:isolate}
+.spot:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(0,184,255,.13),transparent 60%)}
+.spot:hover:before{opacity:1}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(0,184,255,.12);color:var(--blue)}
+.ico svg{width:24px;height:24px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:920px;margin:0 auto}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.plan:hover{transform:translateY(-6px);box-shadow:0 30px 60px -25px rgba(0,0,0,.7);border-color:#46505b}
+.plan.hot{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 24px 60px -20px rgba(0,184,255,.35)}
+.plan.hot:hover{box-shadow:0 0 0 1px var(--blue),0 34px 70px -20px rgba(0,184,255,.5)}
+.plan .badge{position:absolute;top:-13px;left:24px;background:var(--blue);color:var(--on-blue);font-weight:700;font-size:13px;border-radius:99px;padding:3px 12px}
+.plan h3{margin:0;font-size:22px}
+.plan .for{color:var(--tx3);font-size:15px;margin:2px 0 18px}
+.amount{display:flex;align-items:baseline;gap:8px}
+.amount b{font-size:54px;line-height:1;font-weight:700}
+.amount span{color:var(--tx2);font-size:17px}
+.once{color:var(--ok);font-weight:500;font-size:15px;margin:8px 0 20px}
+.plan .ticks{flex:1;margin-bottom:22px}
+.plan .ticks li{font-size:16px}
+.plan .ticks li.hl{color:var(--tx)}
+.plan .ticks li.hl b{color:var(--warn)}
+.plan .btn{width:100%}
+.plan .after{margin-top:12px;text-align:center;color:var(--tx3);font-size:14px}
+.terms{max-width:920px;margin:22px auto 0;color:var(--tx3);font-size:14px;text-align:center}
+
+/* forever */
+.forever{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;max-width:920px;margin:0 auto;background:linear-gradient(135deg,rgba(60,207,142,.12),rgba(0,184,255,.06));border:1px solid rgba(60,207,142,.35);border-radius:20px;padding:30px}
+.forever .ico{width:64px;height:64px;border-radius:18px;background:rgba(60,207,142,.15);color:var(--ok)}
+.forever .ico svg{width:34px;height:34px}
+.forever.in .ico svg path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw 1.6s .2s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.forever h3{margin:0 0 6px;font-size:24px}
+.forever p{margin:0;color:var(--tx2)}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:920px;margin:22px auto 0}
+.timeline:before{content:"";position:absolute;top:-11px;right:0;left:0;height:2px;background:linear-gradient(270deg,var(--blue),var(--ok));transform-origin:right;transform:scaleX(0);transition:transform 1.4s var(--ease)}
+.timeline.in:before{transform:scaleX(1)}
+.timeline div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.timeline small{color:var(--blue);font-weight:700;font-size:14px}
+.timeline p{margin:4px 0 0;color:var(--tx2);font-size:15px;line-height:1.6}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;transition:transform .3s var(--ease),border-color .3s}
+.step:hover{transform:translateY(-4px);border-color:rgba(0,184,255,.45)}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:var(--on-blue);font-weight:700;font-size:18px;margin-bottom:10px;box-shadow:0 0 0 6px rgba(0,184,255,.12)}
+.step h3{margin:0 0 4px;font-size:18px}
+.step p{margin:0;color:var(--tx2);font-size:15px}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;transition:border-color .25s}
+details[open]{border-color:rgba(0,184,255,.45)}
+summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--blue);font-size:24px;line-height:1;transition:transform .3s var(--ease)}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:0;padding:0 20px 18px;color:var(--tx2)}
+details[open] p{animation:up .4s var(--ease)}
+
+/* final */
+.final{text-align:center;background:radial-gradient(ellipse at top,rgba(0,184,255,.18),transparent 60%),var(--bg2);border-top:1px solid var(--line);overflow:hidden}
+.final h2{font-size:42px}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:26px 0 96px;color:var(--tx3);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{height:34px}
+
+/* modal */
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--tx);padding:0;max-width:560px;width:calc(100% - 32px)}
+dialog[open]{animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+.dlg{padding:26px;position:relative}
+.dlg h3{margin:0 0 4px;font-size:22px}
+.dlg>p{margin:0 0 18px;color:var(--tx2);font-size:15px}
+.dl{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;transition:border-color .2s,transform .2s var(--ease)}
+.dl:hover{border-color:var(--blue);transform:translateX(-4px)}
+.dl .ico{flex:none}
+.dl b{display:block;font-size:17px}
+.dl small{color:var(--tx3);font-size:14px;line-height:1.5;display:block}
+.dl .go{margin-inline-start:auto;color:var(--blue);font-weight:700;font-size:15px;white-space:nowrap}
+.dlg .note{font-size:14px;color:var(--tx3);margin:14px 0 0}
+.x{position:absolute;top:12px;left:12px;background:var(--card);border:1px solid var(--line);color:var(--tx);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:20px;font-family:inherit}
+
+/* fab */
+.fab{position:fixed;bottom:0;inset-inline:0;z-index:30;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(21,24,28,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .45s var(--ease)}
+.fab.on{transform:none}
+.fab .btn{flex:1;min-height:48px;font-size:16px;padding:10px}
+.fab .btn-wa:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.7);animation:ring 2.4s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 0 0 12px rgba(37,211,102,0)}}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .mail-grid{grid-template-columns:1fr;grid-template-areas:"head" "phone" "body";row-gap:28px}
+  h1{font-size:42px}
+  .mail-sec h2{font-size:34px}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(3){border-inline-start:0}
+  .strip div:nth-child(n+3){border-top:1px solid var(--line)}
+  .panel{grid-template-columns:1fr;gap:20px}
+  .panel .txt{order:2}
+  .steps{grid-template-columns:1fr 1fr}
+  header nav{display:none}
+  .toast{left:8px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:64px 0}
+  .hero{padding-top:36px}
+  h1{font-size:34px}
+  .lead{font-size:17px}
+  h2,.final h2,.mail-sec h2{font-size:28px}
+  .cta .btn{flex:1 1 100%}
+  .strip{margin-top:48px}
+  .strip .wrap{grid-template-columns:1fr;padding:0}
+  .strip div{border-inline-start:0!important;border-top:1px solid var(--line);padding:16px 20px}
+  .strip div:first-child{border-top:0}
+  .plans,.timeline,.steps,.triggers{grid-template-columns:1fr}
+  .timeline:before{display:none}
+  .flow{grid-template-columns:1fr;gap:6px}
+  .flow .ar{width:auto;transform:rotate(-90deg);height:26px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:0 20px 6px;scrollbar-width:none}
+  .tab{flex:none}
+  .forever{grid-template-columns:1fr;text-align:center;padding:24px}
+  .forever .ico{margin:0 auto}
+  .plan{padding:26px 22px}
+  .amount b{font-size:46px}
+  .price-tag{right:12px;bottom:-14px}
+  header .btn span{display:none}
+  header img{height:34px}
+  .fab{display:flex}
+  .dl .go{display:none}
+  .shot picture img{max-height:560px;object-fit:cover;object-position:top}
+  .email-shot{display:none}
+  .phone{width:310px}
+  .screen{height:540px}
+  .toast{top:auto;bottom:40px;left:8px;width:260px}
+  .aurora i:nth-child(1){width:380px;height:380px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv,.hero-in>*,.hero-visual{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.02c-.24.69-1.42 1.32-1.96 1.37-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></symbol>
+  <symbol id="ck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="inf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 12c-2-2.7-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.3 6-4Zm0 0c2 2.7 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.3-6 4Z"/></symbol>
+  <symbol id="off" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h18v12H3zM8 20h8M12 16v4"/></symbol>
+  <symbol id="fp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 11v3a6 6 0 0 1-1 3.5M8.5 7.9A5 5 0 0 1 17 11.5v1.5M7 11.5c0 2-.4 3.6-1.2 5M15 15.5c-.2 1.6-.7 3-1.5 4.3M12 2.5a9 9 0 0 1 9 9M3 11.5a9 9 0 0 1 4-7.4"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+  <symbol id="xmark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 9l6 6M15 9l-6 6"/></symbol>
+  <symbol id="exit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h5v16h-5M10 12H3m3-3-3 3 3 3"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></symbol>
+  <symbol id="cash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18v12H3z"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></symbol>
+  <symbol id="cpu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+  <symbol id="pc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h18v12H3zM8 20h8M12 16v4"/></symbol>
+  <symbol id="srv" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></symbol>
+</svg>
+
+<header id="hdr">
+  <div class="wrap">
+    <a href="#top" aria-label="سهلة HR"><img src="/img/logo-dark.png" alt="سهلة HR" width="80" height="40"></a>
+    <nav aria-label="أقسام الصفحة">
+      <a href="#email">تنبيهات الإيميل</a><a href="#features">المزايا</a><a href="#pricing">الأسعار</a><a href="#forever">بعد الدعم</a><a href="#faq">الأسئلة</a>
+    </nav>
+    <a class="btn btn-wa js-wa" data-msg="السلام عليكم، جاي من صفحة النسخة الدائمة لسهلة HR وأبي أستفسر" href="#"><svg><use href="#wa"/></svg><span>تواصل واتساب</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-in">
+      <span class="pill"><i></i>سهلة HR — النسخة الدائمة</span>
+      <h1>ادفع <em>مرة وحدة</em><br>والبرنامج لك للأبد</h1>
+      <p class="lead">برنامج شؤون موظفين وحضور ورواتب يشتغل على جهازك أو سيرفرك بدون إنترنت. <b>وكل موظف يوصله إيميل تلقائي إذا تأخر أو غاب</b>، بدون ما تتابع بنفسك.</p>
+      <div class="cta">
+        <button class="btn btn-blue js-dl" type="button"><svg><use href="#dl"/></svg>حمّل التجربة المجانية 14 يوم</button>
+        <a class="btn btn-ghost" href="#pricing">شوف الأسعار</a>
+      </div>
+      <div class="mini">
+        <span><svg><use href="#ck"/></svg>بدون اشتراك شهري</span>
+        <span><svg><use href="#ck"/></svg>بدون بطاقة للتجربة</span>
+        <span><svg><use href="#ck"/></svg>التفعيل خلال يوم عمل</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="tilt" id="tilt">
+        <div class="shot">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <picture>
+            <source media="(max-width:640px)" srcset="/img/dashboard-m.webp">
+            <img src="/img/dashboard-d.webp" alt="لوحة التحكم في سهلة HR: نسبة الحضور اليوم وتكلفة الرواتب وتنبيهات الوثائق" width="1600" height="1000" fetchpriority="high">
+          </picture>
+        </div>
+      </div>
+      <div class="toast" id="toast" aria-hidden="true">
+        <div class="av" id="toastIc"><svg><use href="#mail"/></svg></div>
+        <div><small id="toastFrom">إيميل جديد · الآن</small><b id="toastT">تأخرت عن الدوام 12 دقيقة</b><span id="toastP">سجّلت حضورك الساعة 8:12 ص</span></div>
+      </div>
+      <div class="price-tag">يبدأ من<b class="num">1,999 ريال</b>مرة وحدة</div>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="wrap">
+      <div class="rv" style="--d:0"><svg><use href="#inf"/></svg><span><b>ترخيص دائم</b><small>تدفع مرة وحدة وتملكه</small></span></div>
+      <div class="rv em" style="--d:1"><svg><use href="#mail"/></svg><span><b>إيميل تلقائي للموظف</b><small>إذا تأخر أو غاب أو طلع بدري</small></span></div>
+      <div class="rv" style="--d:2"><svg><use href="#off"/></svg><span><b>بدون إنترنت</b><small>على جهازك أو سيرفرك</small></span></div>
+      <div class="rv" style="--d:3"><svg><use href="#fp"/></svg><span><b>يسحب من أجهزة البصمة</b><small>مثل ZKTeco على شبكتك</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EMAIL FEATURE ===== -->
+<section id="email" class="mail-sec">
+  <div class="wrap">
+    <div class="mail-grid">
+      <div class="mail-head">
+        <span class="mail-badge rv"><svg><use href="#mail"/></svg>تنبيهات الإيميل للموظفين</span>
+        <h2 class="rv" style="--d:1">الموظف يعرف بتأخيره <em>قبل ما تكلمه</em></h2>
+        <p class="sub rv" style="--d:2;margin-bottom:0">كل ما بصم الموظف، البرنامج يحسب الحضور ويرسل له إيميل تلقائي من بريد منشأتك. ما تحتاج تتابع ولا ترسل رسائل بنفسك، وتنتهي مفاجآت آخر الشهر.</p>
+      </div>
+      <div class="mail-body">
+
+        <div class="flow rv" style="--d:3">
+          <div class="st"><div class="ico"><svg><use href="#fp"/></svg></div><b>الموظف يبصم</b><small>على جهاز البصمة</small></div>
+          <div class="ar" aria-hidden="true"><span></span></div>
+          <div class="st"><div class="ico"><svg><use href="#cpu"/></svg></div><b>البرنامج يحسب</b><small>التأخير والغياب والخروج</small></div>
+          <div class="ar" aria-hidden="true"><span></span></div>
+          <div class="st"><div class="ico" style="background:rgba(255,181,71,.14);color:var(--warn)"><svg><use href="#mail"/></svg></div><b>الإيميل يوصله</b><small>تلقائياً من بريد منشأتك</small></div>
+        </div>
+
+        <div class="triggers">
+          <div class="trg t-warn rv" style="--d:1"><i><svg><use href="#clock"/></svg></i><div><b>إذا تأخر</b><small>بوقت البصمة ودقائق التأخير</small></div></div>
+          <div class="trg t-bad rv" style="--d:2"><i><svg><use href="#xmark"/></svg></i><div><b>إذا ما بصم</b><small>تنبيه بعدم تسجيل الحضور</small></div></div>
+          <div class="trg t-warn rv" style="--d:3"><i><svg><use href="#exit"/></svg></i><div><b>إذا طلع بدري</b><small>قبل نهاية دوامه</small></div></div>
+          <div class="trg t-ok rv" style="--d:4"><i><svg><use href="#cal"/></svg></i><div><b>قرار الإجازة</b><small>أول ما تُعتمد أو تُرفض</small></div></div>
+          <div class="trg t-blue rv" style="--d:5"><i><svg><use href="#cash"/></svg></i><div><b>قسيمة الراتب</b><small>مرفقة PDF أول ما يُعتمد المسير</small></div></div>
+          <div class="trg t-blue rv" style="--d:6"><i><svg><use href="#coin"/></svg></i><div><b>السلفة</b><small>إشعار باعتمادها</small></div></div>
+        </div>
+        <div class="chips rv" style="--d:4">
+          <span class="chip"><svg><use href="#ck"/></svg>من بريد منشأتك نفسه</span>
+          <span class="chip"><svg><use href="#ck"/></svg>بالعربي أو English حسب لغة الموظف</span>
+          <span class="chip"><svg><use href="#ck"/></svg>Gmail · Google Workspace · Microsoft 365 · Zoho</span>
+          <span class="chip"><svg><use href="#ck"/></svg>في نسختي الكمبيوتر والسيرفر</span>
+        </div>
+      </div>
+
+      <div class="phone-wrap rv rv-s" style="--d:2">
+        <div class="phone" aria-label="مثال: بريد الموظف تصله تنبيهات البرنامج" role="img">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="sbar"><span>9:41</span><span>●●● 5G</span></div>
+            <div class="mhead"><div><small>بريد الموظف</small><b>الوارد</b></div><span class="cnt" id="cnt">0</span></div>
+            <div class="inbox" id="inbox"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="email-shot rv">
+      <div class="cap"><span class="ico" style="width:36px;height:36px"><svg><use href="#mail"/></svg></span><span><b>شكل الإيميل اللي يوصل الموظف</b> — من البرنامج نفسه</span></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="/img/email-d.webp" alt="أمثلة إيميلات البرنامج للموظف: إشعار مخالفة، اعتماد إجازة، قسيمة راتب" width="1600" height="1000"></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <span class="kicker rv">كل شؤون الموظفين في برنامج واحد</span>
+    <h2 class="rv" style="--d:1">من البصمة إلى مسير الرواتب</h2>
+    <p class="sub rv" style="--d:2">البرنامج يسحب الحضور من جهاز البصمة، يحسب التأخير والغياب، ويطلع المسير جاهز مع التأمينات والجزاءات.</p>
+
+    <div class="tabs rv" style="--d:3" role="tablist" aria-label="شاشات البرنامج">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">الحضور والانصراف</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">مسير الرواتب</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">الموظفين والوثائق</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">الإجازات</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p5" id="t5">نهاية الخدمة</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p6" id="t6">التقارير</button>
+    </div>
+
+    <div class="rv" style="--d:4">
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="txt"><h3>الحضور يوصلك من جهاز البصمة مباشرة</h3>
+        <p>اسحب البصمات من أجهزة البصمة على شبكتك، أو استورد ملف، والبرنامج يرتّب لك كشف اليوم.</p>
+        <ul class="ticks"><li>التأخير والخروج المبكر والإضافي محسوبة</li><li>الغياب والإجازات واضحة في الكشف</li><li>إيميل تلقائي للمتأخر والغائب</li><li>تصدير PDF وExcel</li></ul></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width:640px)" srcset="/img/attendance-m.webp"><img loading="lazy" src="/img/attendance-d.webp" alt="شاشة الحضور والانصراف" width="1600" height="1000"></picture></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div class="txt"><h3>المسير جاهز بضغطة</h3>
+        <p>الأساسي والبدلات والإضافي والخصومات والسلف والتأمينات في مسير واحد تراجعه وتعتمده.</p>
+        <ul class="ticks"><li>خصم التأخير والغياب تلقائياً</li><li>ملف حماية الأجور وطباعة المسير</li><li>قسيمة الراتب توصل كل موظف على إيميله</li></ul></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width:640px)" srcset="/img/payroll-run-m.webp"><img loading="lazy" src="/img/payroll-run-d.webp" alt="شاشة مسير الرواتب" width="1600" height="1000"></picture></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div class="txt"><h3>ملف كامل لكل موظف</h3>
+        <p>البيانات والعقد والوثائق والإجازات والجزاءات والخطابات في مكان واحد.</p>
+        <ul class="ticks"><li>تنبيه قبل انتهاء الإقامة والعقود والوثائق</li><li>استيراد الموظفين من Excel</li><li>خطابات جاهزة للطباعة</li></ul></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width:640px)" srcset="/img/employee-m.webp"><img loading="lazy" src="/img/employee-d.webp" alt="ملف الموظف" width="1600" height="1000"></picture></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <div class="txt"><h3>الإجازات بمسار اعتماد</h3>
+        <p>طلب الإجازة يمر على المدير ثم الموارد البشرية، والأرصدة تتحدث تلقائياً.</p>
+        <ul class="ticks"><li>أرصدة الإجازات لكل موظف</li><li>القرار يوصل الموظف على إيميله</li><li>تنعكس على الحضور والمسير</li></ul></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="/img/leaves-d.webp" alt="شاشة الإجازات" width="1600" height="1000"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+      <div class="txt"><h3>نهاية الخدمة حسب نظام العمل</h3>
+        <p>اختر الموظف وسبب الانتهاء، والبرنامج يحسب المكافأة ورصيد الإجازات ويطلع المخالصة.</p>
+        <ul class="ticks"><li>حسب سبب انتهاء العلاقة</li><li>بدل رصيد الإجازات</li><li>طباعة المخالصة</li></ul></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="/img/eos-calc-d.webp" alt="حاسبة نهاية الخدمة" width="1600" height="1000"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
+      <div class="txt"><h3>تقارير جاهزة</h3>
+        <p>كشوف الموظفين والحضور والرواتب بفلترة حسب الفرع والقسم والحالة.</p>
+        <ul class="ticks"><li>تصدير PDF وExcel</li><li>كشوف حسب الفرع والقسم</li><li>تعاميم للموظفين</li></ul></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="/img/reports-d.webp" alt="شاشة التقارير" width="1600" height="1000"></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="alt">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker rv">الأسعار</span>
+      <h2 class="rv" style="--d:1">اختر نسختك وادفع مرة وحدة</h2>
+      <p class="sub rv" style="--d:2">النسختين فيها كل المزايا مع تنبيهات الإيميل للموظفين. الفرق في عدد الموظفين وطريقة التشغيل.</p>
+    </div>
+    <div class="plans">
+      <div class="plan spot rv" style="--d:1">
+        <h3>نسخة الكمبيوتر</h3>
+        <div class="for">للمنشأة اللي تشتغل من جهاز واحد</div>
+        <div class="amount"><b class="num count" data-to="1999">1,999</b><span>ريال</span></div>
+        <div class="once">مرة وحدة — بدون اشتراك</div>
+        <ul class="ticks">
+          <li>حتى <b>200</b> موظف</li>
+          <li>على جهاز كمبيوتر واحد</li>
+          <li class="hl"><b>إيميل تلقائي</b> للموظف عند التأخير والغياب</li>
+          <li>دعم وتحديثات مجانية 180 يوم</li>
+          <li>تثبيت وتفعيل عن بُعد مجاناً</li>
+        </ul>
+        <a class="btn btn-blue js-wa" data-msg="السلام عليكم، أبي أشتري سهلة HR — نسخة الكمبيوتر (1,999 ريال)" href="#"><svg><use href="#wa"/></svg>اطلب نسخة الكمبيوتر</a>
+        <div class="after">تجديد الدعم بعد 180 يوم اختياري: 499 ريال سنوياً</div>
+      </div>
+      <div class="plan hot spot rv" style="--d:2">
+        <span class="badge">للشبكة وأكثر من مستخدم</span>
+        <h3>نسخة السيرفر</h3>
+        <div class="for">لأكثر من مستخدم على شبكة المنشأة</div>
+        <div class="amount"><b class="num count" data-to="2499">2,499</b><span>ريال</span></div>
+        <div class="once">مرة وحدة — بدون اشتراك</div>
+        <ul class="ticks">
+          <li>حتى <b>500</b> موظف</li>
+          <li>من أي جهاز على شبكتك، بعدد مستخدمين غير محدود</li>
+          <li class="hl"><b>إيميل تلقائي</b> للموظف عند التأخير والغياب</li>
+          <li>دعم وتحديثات مجانية 180 يوم</li>
+          <li>تثبيت وتفعيل عن بُعد مجاناً</li>
+        </ul>
+        <a class="btn btn-blue js-wa" data-msg="السلام عليكم، أبي أشتري سهلة HR — نسخة السيرفر (2,499 ريال)" href="#"><svg><use href="#wa"/></svg>اطلب نسخة السيرفر</a>
+        <div class="after">تجديد الدعم بعد 180 يوم اختياري: 699 ريال سنوياً</div>
+      </div>
+    </div>
+    <p class="terms rv">الأسعار نهائية بدون ضريبة. النسخة الدائمة لا تشمل البصمة من الجوال ولا مطابقة الوجه.</p>
+  </div>
+</section>
+
+<section id="forever">
+  <div class="wrap">
+    <div class="forever rv rv-s">
+      <div class="ico"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 12c-2-2.7-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.3 6-4Zm0 0c2 2.7 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.3-6 4Z"/></svg></div>
+      <div>
+        <h3>البرنامج ما يقفل بعد انتهاء الدعم</h3>
+        <p>بعد 180 يوم يكمل البرنامج شغال للأبد على آخر إصدار وصلك، بكل بياناتك ومزاياه وتنبيهات الإيميل، بدون أي دفعة. اللي يتوقف بس التحديثات الجديدة والدعم الفني، وتجديدهم اختياري.</p>
+      </div>
+    </div>
+    <div class="timeline rv">
+      <div><small>اليوم 1 — 180</small><p>دعم فني وكل التحديثات مجاناً.</p></div>
+      <div><small>بعد 180 يوم</small><p>البرنامج شغال للأبد. تجدد الدعم سنة إذا تبي التحديثات.</p></div>
+      <div><small>تحتاج مساعدة بدون تجديد؟</small><p>جلسة دعم منفردة بـ <span class="num">150</span> ريال.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker rv">جرّب قبل ما تشتري</span>
+      <h2 class="rv" style="--d:1">14 يوم مجاناً بكل المزايا</h2>
+      <p class="sub rv" style="--d:2">حمّل البرنامج وجرّبه على بياناتك، وفعّل الإيميل وشوف التنبيهات توصل موظفينك. إذا عجبك نفعّله لك على نفس الجهاز وبياناتك تبقى.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv" style="--d:1"><h3>حمّل البرنامج</h3><p>اختر نسخة الكمبيوتر أو السيرفر وثبّتها على ويندوز.</p></div>
+      <div class="step rv" style="--d:2"><h3>جرّب 14 يوم</h3><p>بكل مزايا النسخة الدائمة، بدون بطاقة.</p></div>
+      <div class="step rv" style="--d:3"><h3>أرسل رقم التثبيت</h3><p>يظهر لك في البرنامج، أرسله لنا على الواتساب.</p></div>
+      <div class="step rv" style="--d:4"><h3>نفعّل لك</h3><p>رقم الترخيص يوصلك خلال يوم عمل من الدفع.</p></div>
+    </div>
+    <div class="cta rv" style="justify-content:center;margin-top:30px">
+      <button class="btn btn-blue js-dl" type="button"><svg><use href="#dl"/></svg>حمّل التجربة المجانية</button>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="center"><span class="kicker rv">أسئلة شائعة</span><h2 class="rv" style="--d:1;margin-bottom:32px">قبل ما تقرر</h2></div>
+    <div class="faq">
+      <details class="rv" open><summary>هل البرنامج يوقف إذا ما جددت الدعم؟</summary><p>لا. البرنامج يكمل شغال للأبد على آخر إصدار وصلك، وبياناتك محفوظة. اللي يتوقف بس التحديثات الجديدة والدعم الفني.</p></details>
+      <details class="rv"><summary>كيف توصل تنبيهات الإيميل للموظفين؟</summary><p>تربط بريد منشأتك بالبرنامج مرة وحدة (Gmail أو Google Workspace أو Microsoft 365 أو Zoho)، ونساعدك في ضبطه في جلسة التفعيل. بعدها البرنامج يرسل تلقائياً للموظف إذا تأخر أو ما بصم أو طلع بدري، ويرسل له قرار الإجازة والسلفة وقسيمة الراتب أول ما تُعتمد.</p></details>
+      <details class="rv"><summary>هل يحتاج إنترنت؟</summary><p>لا. البرنامج يشتغل على جهازك أو سيرفرك داخل شبكتك. الإنترنت تحتاجه بس لإرسال تنبيهات الإيميل.</p></details>
+      <details class="rv"><summary>وش الفرق بين نسخة الكمبيوتر والسيرفر؟</summary><p>نسخة الكمبيوتر على جهاز واحد وحتى 200 موظف. نسخة السيرفر تُستخدم من أي جهاز على شبكة المنشأة بعدد مستخدمين غير محدود، وحتى 500 موظف. والنسختين فيها تنبيهات الإيميل.</p></details>
+      <details class="rv"><summary>لو زاد عدد موظفيني عن 200؟</summary><p>تقدر تترقى من نسخة الكمبيوتر إلى السيرفر وتدفع الفرق بس (500 ريال).</p></details>
+      <details class="rv"><summary>يشتغل مع جهاز البصمة اللي عندي؟</summary><p>البرنامج يسحب الحضور من أجهزة البصمة على نفس الشبكة مثل ZKTeco، ويقدر يستورد ملف بصمات. جرّبه 14 يوم على جهازك وتأكد بنفسك.</p></details>
+      <details class="rv"><summary>هل فيه بصمة من الجوال؟</summary><p>النسخة الدائمة ما تشمل البصمة من الجوال ولا مطابقة الوجه. إذا احتجتها نحولك لباقات الاشتراك ونخصم لك جزء من المبلغ المدفوع.</p></details>
+      <details class="rv"><summary>عندي فروع في مدن ثانية؟</summary><p>ربط الفروع البعيدة عبر الإنترنت إضافة مدفوعة. تواصل معنا ونعطيك التفاصيل.</p></details>
+      <details class="rv"><summary>كيف أدفع وأستلم الترخيص؟</summary><p>تواصل معنا على الواتساب، ترسل رقم التثبيت ويوصلك رقم الترخيص خلال يوم عمل من الدفع، مع جلسة تثبيت وتفعيل عن بُعد مجاناً.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap">
+    <h2 class="rv">برنامجك. بياناتك. للأبد.</h2>
+    <p class="sub rv" style="--d:1;margin-inline:auto">جرّبه 14 يوم مجاناً، أو كلّمنا على الواتساب ونجاوب على أسئلتك.</p>
+    <div class="cta rv" style="--d:2">
+      <button class="btn btn-blue js-dl" type="button"><svg><use href="#dl"/></svg>حمّل التجربة المجانية</button>
+      <a class="btn btn-wa js-wa" data-msg="السلام عليكم، جاي من صفحة النسخة الدائمة لسهلة HR وأبي أستفسر" href="#"><svg><use href="#wa"/></svg>تواصل واتساب</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="/img/logo-dark.png" alt="سهلة HR" width="68" height="34">
+    <span dir="ltr">hr.sahla-sa.com · 0538000892</span>
+  </div>
+</footer>
+
+<div class="fab" id="fab">
+  <button class="btn btn-blue js-dl" type="button"><svg><use href="#dl"/></svg>جرّب مجاناً</button>
+  <a class="btn btn-wa js-wa" data-msg="السلام عليكم، جاي من صفحة النسخة الدائمة لسهلة HR وأبي أستفسر" href="#"><svg><use href="#wa"/></svg>واتساب</a>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dlg">
+    <button class="x" type="button" aria-label="إغلاق" onclick="this.closest('dialog').close()">×</button>
+    <h3 id="dlgT">حمّل التجربة المجانية</h3>
+    <p>14 يوم بكل مزايا النسخة الدائمة، مع تنبيهات الإيميل. اختر النسخة اللي تناسبك:</p>
+    <a class="dl" href="https://hr.sahla-sa.com/download/lifetime/Sahla-HR-Lifetime-Desktop-Setup.exe" download>
+      <div class="ico"><svg><use href="#pc"/></svg></div>
+      <div><b>نسخة الكمبيوتر</b><small>جهاز واحد · حتى 200 موظف · ويندوز · 24 م.ب</small></div>
+      <span class="go">تحميل ↓</span>
+    </a>
+    <a class="dl" href="https://hr.sahla-sa.com/download/lifetime/Sahla-HR-Lifetime-Server-Setup.exe" download>
+      <div class="ico"><svg><use href="#srv"/></svg></div>
+      <div><b>نسخة السيرفر</b><small>كل أجهزة الشبكة · حتى 500 موظف · ويندوز · 24 م.ب</small></div>
+      <span class="go">تحميل ↓</span>
+    </a>
+    <p class="note">ويندوز قد يعرض تنبيه لأي برنامج جديد: اضغط «More info» ثم «Run anyway». بعد التثبيت يظهر لك «رقم التثبيت»، أرسله لنا على الواتساب لما تقرر تشتري.</p>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var WA='966538000892', RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.js-wa').forEach(function(a){
+    a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg||'');
+    a.target='_blank';a.rel='noopener';
+  });
+  /* download dialog */
+  var dlg=document.getElementById('dlg');
+  document.querySelectorAll('.js-dl').forEach(function(b){
+    b.addEventListener('click',function(){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); });
+  });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  /* tabs */
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function sel(t,anim){
+    tabs.forEach(function(x){ var on=x===t, p=document.getElementById(x.getAttribute('aria-controls'));
+      x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; p.hidden=!on;
+      if(on&&anim){p.classList.remove('anim'); void p.offsetWidth; p.classList.add('anim');} });
+  }
+  sel(tabs[0],false);
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t,true); t.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0; if(!d) return;
+      var n=tabs[(i+d+tabs.length)%tabs.length]; sel(n,true); n.focus(); e.preventDefault();
+    });
+  });
+  /* header + progress + fab */
+  var hdr=document.getElementById('hdr'), pr=document.querySelector('.progress'), fab=document.getElementById('fab'), tick=false;
+  function onScroll(){ tick=false; var y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
+    hdr.classList.toggle('scrolled',y>10); pr.style.transform='scaleX('+(h>0?y/h:0)+')'; fab.classList.toggle('on',y>420); }
+  addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(onScroll);} },{passive:true}); onScroll();
+  /* reveal */
+  var els=document.querySelectorAll('.rv,.timeline,.forever');
+  if('IntersectionObserver' in window && !RM){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+  /* count-up */
+  function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  var cs=document.querySelectorAll('.count');
+  if('IntersectionObserver' in window && !RM){
+    var co=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; co.unobserve(e.target);
+      var el=e.target,to=+el.dataset.to,t0=null,dur=1400;
+      (function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/dur,1),v=Math.round(to*(1-Math.pow(1-p,4))); el.textContent=fmt(v); if(p<1)requestAnimationFrame(step); })(performance.now());
+    }); },{threshold:.6});
+    cs.forEach(function(c){c.textContent='0';co.observe(c)});
+  }
+  /* spotlight */
+  document.querySelectorAll('.spot').forEach(function(c){
+    c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+  });
+  /* hero tilt */
+  var tilt=document.getElementById('tilt'), hv=document.querySelector('.hero-visual');
+  if(!RM && matchMedia('(hover:hover) and (min-width:981px)').matches){
+    tilt.style.transform='rotateY(-7deg) rotateX(3deg)';
+    hv.addEventListener('pointermove',function(e){ var r=hv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      tilt.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg)'; });
+    hv.addEventListener('pointerleave',function(){ tilt.style.transform='rotateY(-7deg) rotateX(3deg)'; });
+  }
+  /* emails data */
+  var M=[
+    {c:'c-warn',i:'clock',s:'تأخرت عن الدوام 12 دقيقة',p:'سجّلت حضورك الساعة 8:12 ص، وبداية دوامك 8:00 ص.',t:'8:13 ص'},
+    {c:'c-bad',i:'xmark',s:'ما سجّلت حضورك اليوم',p:'ما وصلتنا بصمة حضور لك اليوم. إذا عندك عذر راجع الموارد البشرية.',t:'9:30 ص'},
+    {c:'c-ok',i:'cal',s:'تم اعتماد إجازتك',p:'إجازة سنوية من 15/12 إلى 19/12 — 5 أيام.',t:'11:05 ص'},
+    {c:'c-warn',i:'exit',s:'خروج قبل نهاية الدوام',p:'سجّلت انصرافك 4:20 م قبل نهاية دوامك بـ 40 دقيقة.',t:'4:21 م'},
+    {c:'c-blue',i:'cash',s:'قسيمة راتب نوفمبر',p:'تم اعتماد راتبك، والقسيمة التفصيلية مرفقة.',t:'أمس',a:'قسيمة-الراتب.pdf'},
+    {c:'c-navy',i:'coin',s:'تم اعتماد السلفة',p:'تم اعتماد طلب السلفة وتُخصم على 3 أشهر.',t:'أمس'}
+  ];
+  var inbox=document.getElementById('inbox'), cnt=document.getElementById('cnt'), k=0, n=0;
+  function mailEl(m,isNew){ var d=document.createElement('div'); d.className='mail'+(isNew?' new':'');
+    d.innerHTML='<div class="ic '+m.c+'"><svg><use href="#'+m.i+'"/></svg></div><div class="bd"><div class="top"><span class="from">الموارد البشرية</span><span>'+m.t+'</span></div><div class="sj">'+m.s+'</div><div class="pv">'+m.p+'</div>'+(m.a?'<span class="att">📎 '+m.a+'</span>':'')+'</div>';
+    return d; }
+  function pushMail(){ var m=M[k%M.length]; k++; n++;
+    [].forEach.call(inbox.querySelectorAll('.mail.new'),function(x){x.classList.remove('new')});
+    inbox.insertBefore(mailEl(m,true),inbox.firstChild);
+    while(inbox.children.length>6) inbox.removeChild(inbox.lastChild);
+    cnt.textContent=n; cnt.classList.add('bump'); setTimeout(function(){cnt.classList.remove('bump')},300); }
+  if(RM){ M.slice().reverse().forEach(function(m){inbox.insertBefore(mailEl(m,false),inbox.firstChild)}); cnt.textContent=M.length; }
+  else {
+    var started=false, timer;
+    var po=new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(e.isIntersecting){ if(!started){started=true;pushMail();setTimeout(pushMail,700);} timer=setInterval(pushMail,2600); }
+      else clearInterval(timer);
+    }); },{threshold:.3});
+    po.observe(inbox);
+  }
+  /* hero toast loop */
+  var toast=document.getElementById('toast'), tT=document.getElementById('toastT'), tP=document.getElementById('toastP'), tI=document.getElementById('toastIc'), j=0;
+  var TC={'c-warn':'#f59e0b','c-bad':'#ef4444','c-ok':'#10b981','c-blue':'#0a6fc2','c-navy':'#0b2239'};
+  function showToast(){ var m=M[j%4]; j++; tT.textContent=m.s; tP.textContent=m.p; tI.style.background=TC[m.c]; tI.innerHTML='<svg><use href="#'+m.i+'"/></svg>';
+    toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show')},3400); }
+  if(!RM){ setTimeout(function(){showToast(); setInterval(showToast,5200);},1400); }
+})();
+</script>
+</body>
+</html>
