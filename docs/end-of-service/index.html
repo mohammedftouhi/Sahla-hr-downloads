@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -132,23 +132,46 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <script>try{var q=new URLSearchParams(location.search).get('src');if(q)sessionStorage.setItem('src',q);}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LLQ7YV73QL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LLQ7YV73QL');gtag('config','AW-18372197410');</script>
+<style>
+header.top2{position:sticky;top:0;z-index:30;background:rgba(21,24,28,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top2 .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-block:8px}
+header.top2 .logo{height:36px;width:auto}
+header.top2 nav{display:none;gap:22px}header.top2 nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}header.top2 nav a:hover{color:var(--fg)}
+header.top2 .btn{box-shadow:0 10px 30px -12px rgba(0,184,255,.35);transition:transform .2s}header.top2 .btn:hover{transform:translateY(-2px)}
+header.top2 .bar{position:absolute;bottom:-1px;right:0;left:0;height:2px;background:var(--accent);transform-origin:right;transform:scaleX(var(--p,0))}
+@media (min-width:1000px){header.top2 nav{display:flex}}
+.introbg{position:relative;overflow:hidden}
+.introbg .mesh{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.introbg .mesh i{position:absolute;border-radius:50%}
+.introbg .mesh i:nth-child(1){width:560px;height:560px;top:-180px;left:-160px;background:radial-gradient(closest-side,rgba(0,184,255,.22),transparent);animation:m1 18s ease-in-out infinite alternate}
+.introbg .mesh i:nth-child(2){width:480px;height:480px;bottom:-200px;right:-140px;background:radial-gradient(closest-side,rgba(0,120,255,.18),transparent);animation:m1 22s ease-in-out infinite alternate-reverse}
+.introbg .mesh i:nth-child(3){display:none}
+@keyframes m1{to{transform:translate(60px,40px) scale(1.12)}}
+.introbg .intro{position:relative}
+footer{padding:16px 0 40px;font-size:13.5px}footer .wrap{gap:6px 18px}footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--fg)}
+@media (prefers-reduced-motion:reduce){.introbg .mesh i{animation:none}}
+</style>
+<script>addEventListener('scroll',function(){var b=document.getElementById('top-bar');if(!b)return;var H=document.documentElement.scrollHeight-innerHeight;b.style.setProperty('--p',H>0?(scrollY/H).toFixed(4):0)},{passive:true});</script>
 </head>
 <body>
-<header>
+<header class="top2" id="top-bar">
   <div class="wrap">
-    <a href="../" aria-label="سهلة HR — الرئيسية"><img class="logo dark" src="../img/logo-dark.png" alt="سهلة HR Management"><img class="logo light" src="../img/logo-light.png" alt="سهلة HR Management"></a>
-    <a class="btn primary" href="../#editions">جرّب البرنامج مجاناً</a>
+    <a href="/" aria-label="سهلة HR — الرئيسية"><img class="logo dark" src="/img/logo-dark.png" alt="سهلة HR" width="520" height="262"></a>
+    <nav aria-label="صفحات سهلة HR"><a href="/attendance/">الحضور والانصراف</a><a href="/payroll/">الرواتب</a><a href="/mobile-attendance/">البصمة من الجوال</a><a href="/overtime-calculator/">حاسبة الأوفر تايم</a><a href="/leave-calculator/">حاسبة الإجازات</a></nav>
+    <a class="btn primary" href="/?src=eos-calc#download" data-track="eos_header_trial">جرّب البرنامج مجاناً</a>
   </div>
+  <i class="bar" aria-hidden="true"></i>
 </header>
 
 <main>
-  <div class="wrap intro">
+  <div class="introbg"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap intro">
     <div class="eyebrow">أداة مجانية من سهلة HR</div>
     <h1>حاسبة نهاية الخدمة: احسب مكافأة نهاية الخدمة</h1>
     <p class="lead"><b>مكافأة نهاية الخدمة</b> في القطاع الخاص = أجر نصف شهر عن كل سنة من أول 5 سنوات، وأجر شهر كامل عن كل سنة بعدها، على آخر أجر فعلي (الأساسي مع البدلات الثابتة). وإذا كان الإنهاء باستقالة يستحق الموظف جزءاً منها حسب مدة خدمته. أدخل التواريخ والراتب وتطلع لك النتيجة مباشرة حسب المادتين 84 و85 من نظام العمل.</p>
     <p class="lead-link">عندك موظفين كثير؟ <a href="../?src=eos-calc">برنامج سهلة HR لشؤون الموظفين</a> يحسب نهاية الخدمة والإجازات والرواتب لكل موظفينك تلقائياً.</p>
   </div>
 
+  </div>
   <div class="wrap calc">
     <div class="card">
       <form id="f" novalidate>
@@ -270,7 +293,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   </section>
 </main>
 
-<footer><div class="wrap"><span>سهلة HR — نظام شؤون الموظفين</span><a href="../">الصفحة الرئيسية</a></div><div style="text-align:center;margin-top:6px"><a href="/overtime-calculator/">حاسبة الأوفر تايم</a> · <a href="/leave-calculator/">حاسبة رصيد الإجازات</a> · <a href="/payroll/">برنامج رواتب</a></div></footer>
+<footer><div class="wrap"><span>سهلة HR — نظام شؤون الموظفين</span><a href="/end-of-service/">حاسبة نهاية الخدمة</a><a href="/attendance/">برنامج حضور وانصراف</a><a href="/payroll/">برنامج رواتب</a><a href="/hr-software/">برنامج شؤون موظفين</a><a href="/mobile-attendance/">بصمة الجوال</a><a href="/overtime-calculator/">حاسبة الأوفر تايم</a><a href="/leave-calculator/">حاسبة الإجازات</a><a href="/articles/">مقالات</a><a href="https://sahla-sa.com/%D8%B3%D9%87%D9%84%D8%A9-hr-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%B4%D8%A4%D9%88%D9%86-%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86-%D9%88%D8%A7%D9%84%D8%AD%D8%B6%D9%88%D8%B1/c1899251838">باقات سهلة HR في المتجر</a><a href="https://media.sahla-sa.com/">سهلة أوتوميديا لإدارة حسابات التواصل</a><a href="https://app.sahla-sa.com/start">سهلة فيت ليد للأندية الرياضية</a><a href="https://www.instagram.com/sahla.hr/" target="_blank" rel="noopener" dir="ltr">@sahla.hr</a></div></footer>
 
 <script>
 (function () {
