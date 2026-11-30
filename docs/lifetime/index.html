@@ -786,6 +786,10 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}
     a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg||'');
     a.target='_blank';a.rel='noopener';
   });
+  /* WhatsApp click = Google Ads conversion (نقرة واتساب من صفحة الهبوط) + GA4 contact */
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]'); if(!a) return;
+    try{ gtag('event','conversion',{send_to:'AW-18372197410/4qUjCKnM67EdEKL4xbhE',transport_type:'beacon'}); gtag('event','contact',{method:'whatsapp',send_to:'G-LLQ7YV73QL',transport_type:'beacon'}); }catch(x){}
+  },true);
   document.querySelectorAll('.js-buy').forEach(function(a){ a.addEventListener('click',function(){ try{ gtag('event','begin_checkout',{send_to:'G-LLQ7YV73QL',items:[{item_name:a.dataset.ed}]}); }catch(x){} try{ if(window.fbq) fbq('track','InitiateCheckout',{content_name:a.dataset.ed}); }catch(x){} }); });
   /* ===== lead form before download ===== */
   var LEADS='https://script.google.com/macros/s/AKfycbydzDJ4b7MGnmaVyrxQ_no8mS-X4ZrJCus6GuxcVVTvnE1DZShqfd2Y6lZS1p_WNz4mrw/exec';
