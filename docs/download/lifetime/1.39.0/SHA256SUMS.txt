@@ -1,0 +1,2 @@
+c477aed27ca643eaa394ba01c45120610e2e3eaf0d463855f5a7b39589d26679  Sahla-HR-Lifetime-Desktop-Setup.exe
+d70693779fbb9d563a71c038c1b1290d03eda6fdb18c158460a45973c8ff3144  Sahla-HR-Lifetime-Server-Setup.exe
