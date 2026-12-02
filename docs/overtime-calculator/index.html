@@ -762,5 +762,6 @@ function run(){var b=n('b'),a=n('a'),h=n('h')||8,hrs=n('hrs');var tot=b+a,hr=tot
 document.getElementById('res').innerHTML=(b>0&&hrs>0)?'<div class="lbl">المستحق عن '+hrs+' ساعة</div><div class="big num">'+fmt(pay)+' ريال</div><ul><li>أجر الساعة الفعلي = '+fmt(tot)+' ÷ 30 ÷ '+h+' = '+fmt(hr)+'</li><li>نصف أجر الساعة الأساسي = ('+fmt(b)+' ÷ 30 ÷ '+h+') × 50% = '+fmt(half)+'</li><li><strong>أجر الساعة الإضافية = '+fmt(ot)+' ريال</strong></li></ul>':'<div class="lbl">اكتب الراتب الأساسي وعدد الساعات الإضافية</div>'}
 f.addEventListener('input',run);f.addEventListener('change',run);run()})();
 </script>
+<script src="https://support.sahla-sa.com/widget.js" defer charset="utf-8"></script>
 </body>
 </html>

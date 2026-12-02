@@ -766,5 +766,6 @@ var m=Math.max(0,months(s,en)),m1=Math.min(m,60),m2=Math.max(0,m-60),ent=m1*1.75
 r.innerHTML='<div class="lbl">الرصيد المتبقي</div><div class="big num">'+fmt(bal,1)+' يوم</div><ul><li>مدة الخدمة: '+fmt(m/12,2)+' سنة ('+fmt(m,1)+' شهر)</li><li>المستحق: '+fmt(m1,1)+' شهر × 1.75'+(m2>0?' + '+fmt(m2,1)+' شهر × 2.5':'')+' = '+fmt(ent,1)+' يوم</li><li>المستخدم: '+fmt(used,0)+' يوم</li>'+(w>0&&bal>0?'<li><strong>بدل الإجازة عند ترك العمل ≈ '+fmt(day,2)+' × '+fmt(bal,1)+' = '+fmt(day*bal,2)+' ريال</strong></li>':'')+'</ul>'}
 f.addEventListener('input',run);f.addEventListener('change',run);run()})();
 </script>
+<script src="https://support.sahla-sa.com/widget.js" defer charset="utf-8"></script>
 </body>
 </html>

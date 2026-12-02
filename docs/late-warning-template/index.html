@@ -758,5 +758,6 @@ document.addEventListener('click', e => {
 function run(){document.getElementById('letter').innerHTML='<div class="meta"><span>'+g('co','اسم المنشأة')+'</span><span>التاريخ: '+new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'long',day:'numeric'})+'</span></div><h4>'+g('kind','نوع الإنذار')+' — تأخير عن الدوام</h4><p>السيد/ة <b>'+g('nm','اسم الموظف')+'</b> — '+g('job','المسمى')+'</p><p>نحيطكم علماً بأنه تبيّن من سجلات الحضور والانصراف ما يلي:</p><p style="background:#f4f6f8;border-radius:8px;padding:8px 12px">'+g('days','أيام التأخير')+'</p><p>ويُعد ذلك مخالفة لمواعيد العمل المعتمدة. وعليه نوجّه لكم '+g('kind','الإنذار')+'، مع اتخاذ الإجراء التالي: '+g('act','الإجراء')+'، ونأمل الالتزام بمواعيد العمل وعدم تكرار ذلك، علماً بأن تكرار المخالفة يعرّضكم للجزاء الأشد وفق لائحة تنظيم العمل.</p><div class="sig"><span>'+g('sg','المسؤول')+'<br>التوقيع: ..................</span><span>اسم الموظف: '+g('nm','')+'<br>توقيعه بالاستلام: ..........<br>التاريخ: ..../..../......</span></div>';}
 f.addEventListener('input',run);f.addEventListener('change',run);run()})();
 </script>
+<script src="https://support.sahla-sa.com/widget.js" defer charset="utf-8"></script>
 </body>
 </html>
