@@ -560,8 +560,8 @@ footer.sf .wrap{display:block}
       <p class="contact">14 يوم كاملة · كل الموظفين بالجوال · تبي عرض؟ واتساب <b class="num">0538000892</b></p>
     </div>
     <div class="dls">
-      <div class="dlc"><a class="btn primary" href="https://hr.sahla-sa.com/download/Sahla-HR-Desktop-Setup.exe" rel="noopener" data-track="download_desktop">نسخة الكمبيوتر <small>Windows 10/11</small></a><p class="alt"><a href="https://hr.sahla-sa.com/download/Sahla-HR-Desktop-Email-Setup.exe" rel="noopener" data-track="download_desktop_email">مع إشعارات البريد</a></p></div>
-      <div class="dlc"><a class="btn ghost" href="https://hr.sahla-sa.com/download/Sahla-HR-Server-Email-Setup.exe" rel="noopener" data-track="download_server_email">نسخة السيرفر <small>للشبكة</small></a><p class="alt"><a href="https://hr.sahla-sa.com/download/Sahla-HR-Server-Setup.exe" rel="noopener" data-track="download_server">بدون البريد</a></p></div>
+      <div class="dlc"><a class="btn primary" href="https://hr.sahla-sa.com/download/Sahla-HR-Desktop-Setup.exe" rel="noopener" data-track="download_desktop">نسخة الكمبيوتر <small>Windows 10/11</small></a></div>
+      <div class="dlc"><a class="btn ghost" href="https://hr.sahla-sa.com/download/Sahla-HR-Server-Setup.exe" rel="noopener" data-track="download_server">نسخة السيرفر <small>للشبكة</small></a></div>
     </div>
   </div>
   <div class="setupv rv" id="setup-guide">
@@ -754,7 +754,7 @@ document.addEventListener('click', e => {
 (function () {
   const LEADS = 'https://script.google.com/macros/s/AKfycbydzDJ4b7MGnmaVyrxQ_no8mS-X4ZrJCus6GuxcVVTvnE1DZShqfd2Y6lZS1p_WNz4mrw/exec';
   const ss = document.getElementById('ss'), dlg = document.getElementById('dl'), f = document.getElementById('dlf'), err = document.getElementById('dlerr'), go = document.getElementById('dlgo');
-  const ED = { 'Desktop': 'نسخة الكمبيوتر', 'Desktop-Email': 'نسخة الكمبيوتر مع البريد', 'Server': 'نسخة السيرفر بدون البريد', 'Server-Email': 'نسخة السيرفر مع البريد' };
+  const ED = { 'Desktop': 'نسخة الكمبيوتر', 'Desktop-Email': 'نسخة الكمبيوتر', 'Server': 'نسخة السيرفر', 'Server-Email': 'نسخة السيرفر' };
   let target = null;
   const MOB = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
   const hEl = document.getElementById('dl-h'), subEl = document.querySelector('#dl .dl-sub');
