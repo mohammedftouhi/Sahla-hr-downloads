@@ -1,2 +1,2 @@
-6bf800f25c7a676d3e67b1ea14992bd7de46cf2edda8a510e3382d8df566cc99  Sahla-HR-Lifetime-Update40.zip
-7993373550595c3cca5f1fadc0342bbda791066e7a04923e04f6e802ef2ea990  Sahla-HR-Update40.zip
+db41abfe35ea48f68d8d2ddb03e4cccc5bfe193e31f40d35abfe85de1c819401  Sahla-HR-Lifetime-Update40.zip
+864f22b27546b30a713061b658065cd8e61ae00be960c3574ec451b446e65b5a  Sahla-HR-Update40.zip
