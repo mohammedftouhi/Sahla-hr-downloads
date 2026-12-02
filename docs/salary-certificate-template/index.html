@@ -758,5 +758,6 @@ document.addEventListener('click', e => {
 function run(){var tot=num('bs')+num('al');document.getElementById('letter').innerHTML='<div class="meta"><span>'+g('co','اسم المنشأة')+'</span><span>التاريخ: '+new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'long',day:'numeric'})+'</span></div><h4>خطاب تعريف بالراتب</h4><p>'+g('to','الجهة')+'</p><p>تفيد '+g('co','المنشأة')+' بأن السيد/ة <b>'+g('nm','اسم الموظف')+'</b>، '+g('nat','الجنسية')+' الجنسية، بموجب هوية/إقامة رقم ('+g('idn','رقم الهوية')+')، يعمل لدينا بوظيفة <b>'+g('job','المسمى')+'</b> منذ تاريخ '+g('hd','تاريخ الالتحاق')+' وحتى تاريخه، ويتقاضى راتباً شهرياً على النحو التالي:</p><table><tr><td>الراتب الأساسي</td><td>'+fmt(num('bs'))+' ريال</td></tr><tr><td>البدلات</td><td>'+fmt(num('al'))+' ريال</td></tr><tr><td><b>الإجمالي</b></td><td><b>'+fmt(tot)+' ريال</b></td></tr></table><p>وقد أُعطي هذا الخطاب بناءً على طلبه دون أدنى مسؤولية على المنشأة تجاه الغير.</p><div class="sig"><span>'+g('sg','المسؤول')+'<br>التوقيع: ..................</span><span>الختم</span></div>';}
 f.addEventListener('input',run);f.addEventListener('change',run);run()})();
 </script>
+<script src="https://support.sahla-sa.com/widget.js" defer charset="utf-8"></script>
 </body>
 </html>
