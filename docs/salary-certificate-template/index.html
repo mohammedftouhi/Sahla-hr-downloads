@@ -745,6 +745,7 @@ document.addEventListener('click', e => {
     const bot = !!(f.hpx_f2 && f.hpx_f2.value);
     if (bot) body.set('flag', 'hp');
     try { await Promise.race([fetch(LEADS, { method: 'POST', mode: 'no-cors', body }), new Promise(r => setTimeout(r, 4000))]); } catch (x) {}
+    try { fetch('https://support.sahla-sa.com/api/lead', { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(body) }); } catch (x) {}
     if (!bot) try { gtag('event', 'conversion', { send_to: 'AW-18372197410/8C4hCMTh26sdEKL4xbhE' }); gtag('event', 'generate_lead', { send_to: 'G-LLQ7YV73QL' }); } catch (x) {}
     if (!MOB) start(target);
     go.textContent = TXT.done;
