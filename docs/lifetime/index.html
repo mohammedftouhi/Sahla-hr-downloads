@@ -826,6 +826,7 @@ header .wrap{gap:12px}header nav{margin-inline:auto}
     store.set('hr-lt-lead',JSON.stringify({name:name,phone:f.phone.value,company:data.company,size:data.size}));
     var bot=!!(f.hpx_f2&&f.hpx_f2.value); if(bot) data.flag='hp';
     sendOne(data).then(function(ok){ if(!ok){ var l=q(); l.push(data); store.set(QK,JSON.stringify(l)); } });
+    try{ fetch('https://support.sahla-sa.com/api/lead',{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams(data)}); }catch(x){}
     if(!bot){
       try{ gtag('event','lifetime_lead',{send_to:'G-LLQ7YV73QL',edition:ed,device:MOB?'mobile':'desktop',src:src||'direct'}); }catch(x){}
       if(LIFETIME_AW) try{ gtag('event','conversion',{send_to:LIFETIME_AW}); }catch(x){}
