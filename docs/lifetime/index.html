@@ -28,6 +28,7 @@ if(window.META_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=functi
 <link rel="icon" href="/img/icon-192.png">
 <link rel="preload" href="assets/Dubai-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/Dubai-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Dubai-Light.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Dubai;src:url(assets/Dubai-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Dubai;src:url(assets/Dubai-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -571,9 +572,9 @@ footer .fc{color:var(--tx3)}
         <div class="shot hs">
           <div class="bar"><i></i><i></i><i></i><span class="hs-lab" id="hsLab">لوحة التحكم</span></div>
           <div class="slides" id="slides">
-            <picture class="sl on" data-l="لوحة التحكم"><source media="(max-width:640px)" srcset="/img/dashboard-m.webp"><img src="/img/dashboard-d.webp" alt="لوحة التحكم في سهلة HR: نسبة الحضور اليوم وتكلفة الرواتب وتنبيهات الوثائق" width="1600" height="1000" fetchpriority="high"></picture>
-            <picture class="sl" data-l="مسير الرواتب"><source media="(max-width:640px)" srcset="/img/payroll-run-m.webp"><img src="/img/payroll-run-d.webp" alt="شاشة مسير الرواتب في سهلة HR" width="1600" height="1000" loading="lazy"></picture>
-            <picture class="sl" data-l="ملف الموظف"><source media="(max-width:640px)" srcset="/img/employee-m.webp"><img src="/img/employee-d.webp" alt="ملف الموظف في سهلة HR" width="1600" height="1000" loading="lazy"></picture>
+            <picture class="sl on" data-l="لوحة التحكم"><source media="(max-width:640px)" srcset="/img/dashboard-m.webp"><img src="/img/dashboard-d.webp" srcset="/img/dashboard-d-960.webp 960w, /img/dashboard-d.webp 1600w" sizes="(max-width:980px) 100vw, 600px" alt="لوحة التحكم في سهلة HR: نسبة الحضور اليوم وتكلفة الرواتب وتنبيهات الوثائق" width="1600" height="1000" fetchpriority="high"></picture>
+            <picture class="sl" data-l="مسير الرواتب"><source media="(max-width:640px)" srcset="/img/payroll-run-m.webp"><img src="/img/payroll-run-d.webp" srcset="/img/payroll-run-d-960.webp 960w, /img/payroll-run-d.webp 1600w" sizes="(max-width:980px) 100vw, 600px" alt="شاشة مسير الرواتب في سهلة HR" width="1600" height="1000" loading="lazy"></picture>
+            <picture class="sl" data-l="ملف الموظف"><source media="(max-width:640px)" srcset="/img/employee-m.webp"><img src="/img/employee-d.webp" srcset="/img/employee-d-960.webp 960w, /img/employee-d.webp 1600w" sizes="(max-width:980px) 100vw, 600px" alt="ملف الموظف في سهلة HR" width="1600" height="1000" loading="lazy"></picture>
           </div>
         </div>
         <div class="hs-dots" id="hsDots" aria-hidden="true"><b class="on"></b><b></b><b></b></div>
@@ -682,37 +683,37 @@ footer .fc{color:var(--tx3)}
       <div class="txt"><h3>الحضور يوصلك من جهاز البصمة مباشرة</h3>
         <p>اسحب البصمات من أجهزة البصمة على شبكتك، أو استورد ملف، والبرنامج يرتّب لك كشف اليوم.</p>
         <ul class="ticks"><li>التأخير والخروج المبكر والإضافي محسوبة</li><li>الغياب والإجازات واضحة في الكشف</li><li>ورديات متعددة ودوام رمضان</li><li>«غير مطالب بالبصمة» للمدير والسائق</li></ul></div>
-      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width:640px)" srcset="/img/attendance-m.webp"><img loading="lazy" src="/img/attendance-d.webp" alt="شاشة الحضور والانصراف" width="1600" height="1000"></picture></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width:640px)" srcset="/img/attendance-m.webp"><img loading="lazy" src="/img/attendance-d.webp" srcset="/img/attendance-d-960.webp 960w, /img/attendance-d.webp 1600w" sizes="(max-width:980px) 100vw, 700px" alt="شاشة الحضور والانصراف" width="1600" height="1000"></picture></div>
     </div>
     <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
       <div class="txt"><h3>المسير جاهز بضغطة</h3>
         <p>الأساسي والبدلات والإضافي والخصومات والسلف والتأمينات في مسير واحد تراجعه وتعتمده.</p>
         <ul class="ticks"><li>خصم التأخير والغياب تلقائياً</li><li>التأمينات الاجتماعية بالنسب المحدّثة وبالأيام لمن يباشر أو يترك</li><li>ملف حماية الأجور وطباعة المسير</li></ul></div>
-      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width:640px)" srcset="/img/payroll-run-m.webp"><img loading="lazy" src="/img/payroll-run-d.webp" alt="شاشة مسير الرواتب" width="1600" height="1000"></picture></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width:640px)" srcset="/img/payroll-run-m.webp"><img loading="lazy" src="/img/payroll-run-d.webp" srcset="/img/payroll-run-d-960.webp 960w, /img/payroll-run-d.webp 1600w" sizes="(max-width:980px) 100vw, 700px" alt="شاشة مسير الرواتب" width="1600" height="1000"></picture></div>
     </div>
     <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
       <div class="txt"><h3>ملف كامل لكل موظف</h3>
         <p>البيانات والعقد والوثائق والإجازات والجزاءات والخطابات في مكان واحد.</p>
         <ul class="ticks"><li>تنبيه قبل انتهاء الإقامة والعقود والوثائق</li><li><b>تكلفة الموظف على الشركة</b>: تأمين وإقامة وسكن وتأشيرة ونقل كفالة، موزّعة على فترة التقرير</li><li>استيراد الموظفين من Excel</li><li>خطابات جاهزة للطباعة</li></ul></div>
-      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width:640px)" srcset="/img/employee-m.webp"><img loading="lazy" src="/img/employee-d.webp" alt="ملف الموظف" width="1600" height="1000"></picture></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width:640px)" srcset="/img/employee-m.webp"><img loading="lazy" src="/img/employee-d.webp" srcset="/img/employee-d-960.webp 960w, /img/employee-d.webp 1600w" sizes="(max-width:980px) 100vw, 700px" alt="ملف الموظف" width="1600" height="1000"></picture></div>
     </div>
     <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
       <div class="txt"><h3>الإجازات بمسار اعتماد</h3>
         <p>طلب الإجازة يمر على المدير ثم الموارد البشرية، والأرصدة تتحدث تلقائياً.</p>
         <ul class="ticks"><li>أرصدة الإجازات لكل موظف</li><li>القرار يوصل الموظف واتساب وإيميل</li><li>تنعكس على الحضور والمسير</li><li>العطل الرسمية ما تنخصم من السنوية</li></ul></div>
-      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="/img/leaves-d.webp" alt="شاشة الإجازات" width="1600" height="1000"></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="/img/leaves-d.webp" srcset="/img/leaves-d-960.webp 960w, /img/leaves-d.webp 1600w" sizes="(max-width:980px) 100vw, 700px" alt="شاشة الإجازات" width="1600" height="1000"></div>
     </div>
     <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
       <div class="txt"><h3>نهاية الخدمة حسب نظام العمل</h3>
         <p>اختر الموظف وسبب الانتهاء، والبرنامج يحسب المكافأة ورصيد الإجازات ويطلع المخالصة.</p>
         <ul class="ticks"><li>حسب سبب انتهاء العلاقة</li><li>بدل رصيد الإجازات</li><li>طباعة المخالصة</li></ul></div>
-      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="/img/eos-calc-d.webp" alt="حاسبة نهاية الخدمة" width="1600" height="1000"></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="/img/eos-calc-d.webp" srcset="/img/eos-calc-d-960.webp 960w, /img/eos-calc-d.webp 1600w" sizes="(max-width:980px) 100vw, 700px" alt="حاسبة نهاية الخدمة" width="1600" height="1000"></div>
     </div>
     <div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
       <div class="txt"><h3>تقارير جاهزة</h3>
         <p>كشوف الموظفين والحضور والرواتب بفلترة حسب الفرع والقسم والحالة.</p>
         <ul class="ticks"><li>تصدير PDF وExcel</li><li>كشوف حسب الفرع والقسم</li><li>تعاميم للموظفين</li></ul></div>
-      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="/img/reports-d.webp" alt="شاشة التقارير" width="1600" height="1000"></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="/img/reports-d.webp" srcset="/img/reports-d-960.webp 960w, /img/reports-d.webp 1600w" sizes="(max-width:980px) 100vw, 700px" alt="شاشة التقارير" width="1600" height="1000"></div>
     </div>
     </div>
   </div>
@@ -757,7 +758,7 @@ footer .fc{color:var(--tx3)}
       </div>
     </div>
     <div class="plus rv" id="plus">
-      <div class="plus-h"><h3 class="plus-logo"><img src="/img/plus/plus-lockup-dark.png" alt="سهلة بلس" width="420" height="100"></h3><span class="plus-tag">اشتراك سنوي اختياري</span></div>
+      <div class="plus-h"><h3 class="plus-logo"><img src="/img/plus/plus-lockup-dark.png" alt="سهلة بلس" width="862" height="292" loading="lazy"></h3><span class="plus-tag">اشتراك سنوي اختياري</span></div>
       <p class="plus-sub">تضيفه لأي نسخة دائمة إذا احتجت مزاياه. البرنامج نفسه ما يحتاجه ويكمل شغال بدونه.</p>
       <ul class="ticks">
         <li><b>البصمة من الجوال</b> لعدد الموظفين في درجتك (25 / 75 / 150)، مع مطابقة الوجه والموقع</li>
@@ -767,9 +768,9 @@ footer .fc{color:var(--tx3)}
         <li><b>الدعم الفني والتحديثات</b> طوال مدة الاشتراك</li>
       </ul>
       <div class="tiers">
-        <div class="tier"><h4 class="tier-logo"><img src="/img/plus/plus-badge-25-dark.svg" alt="بلس 25" height="46" loading="lazy"></h4><small>حتى 25 موظف</small><div class="amount"><b class="num">699</b><span>ريال سنوياً</span></div><small>3 مستخدمين من أي مكان · 3 أجهزة بعيدة</small></div>
-        <div class="tier"><h4 class="tier-logo"><img src="/img/plus/plus-badge-75-dark.svg" alt="بلس 75" height="46" loading="lazy"></h4><small>حتى 75 موظف</small><div class="amount"><b class="num">1,299</b><span>ريال سنوياً</span></div><small>5 مستخدمين من أي مكان · 5 أجهزة بعيدة</small></div>
-        <div class="tier"><h4 class="tier-logo"><img src="/img/plus/plus-badge-150-dark.svg" alt="بلس 150" height="46" loading="lazy"></h4><small>حتى 150 موظف</small><div class="amount"><b class="num">1,999</b><span>ريال سنوياً</span></div><small>مستخدمين بلا حد من أي مكان · 10 أجهزة بعيدة</small></div>
+        <div class="tier"><h4 class="tier-logo"><img src="/img/plus/plus-badge-25-dark.svg" alt="بلس 25" width="215" height="216" loading="lazy"></h4><small>حتى 25 موظف</small><div class="amount"><b class="num">699</b><span>ريال سنوياً</span></div><small>3 مستخدمين من أي مكان · 3 أجهزة بعيدة</small></div>
+        <div class="tier"><h4 class="tier-logo"><img src="/img/plus/plus-badge-75-dark.svg" alt="بلس 75" width="215" height="216" loading="lazy"></h4><small>حتى 75 موظف</small><div class="amount"><b class="num">1,299</b><span>ريال سنوياً</span></div><small>5 مستخدمين من أي مكان · 5 أجهزة بعيدة</small></div>
+        <div class="tier"><h4 class="tier-logo"><img src="/img/plus/plus-badge-150-dark.svg" alt="بلس 150" width="241" height="216" loading="lazy"></h4><small>حتى 150 موظف</small><div class="amount"><b class="num">1,999</b><span>ريال سنوياً</span></div><small>مستخدمين بلا حد من أي مكان · 10 أجهزة بعيدة</small></div>
       </div>
       <p class="plus-note">أكثر من 150 موظف: بالاتفاق مع فريق المبيعات. إذا ما جددت «سهلة بلس» تتوقف مزاياه بس بعد 7 أيام سماح، وكل شي ثاني يكمل شغال.</p>
     </div>
@@ -832,7 +833,7 @@ footer .fc{color:var(--tx3)}
 
 <footer>
   <div class="wrap">
-    <img src="/img/logo-dark.png" alt="سهلة HR" width="68" height="34">
+    <img src="/img/logo-dark.png" alt="سهلة HR" width="68" height="34" loading="lazy">
     <nav class="fl" aria-label="روابط">
       <a href="#features">المزايا</a><a href="#pricing">الأسعار</a><a href="/articles/">المقالات</a><a href="/zkteco/">أجهزة البصمة</a><a href="/privacy/">سياسة الخصوصية</a><a class="js-wa" data-msg="السلام عليكم، جاي من صفحة النسخة الدائمة لسهلة HR وأبي أستفسر" href="#">واتساب</a>
     </nav>
