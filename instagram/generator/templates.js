@@ -82,7 +82,7 @@ const T={
  term:(s,W,h)=>`<div class="grow" style="max-height:60px"></div><div class="h fit" data-max="${h*.36}" style="font-size:150px">${esc(s.w)}</div><div style="height:10px;width:190px;background:var(--acc);margin:34px 0"></div>${P(s.d,54,'color:var(--ink);font-weight:500')}<div class="grow"></div>${s.e?`<div class="card" style="padding:32px 38px"><div class="p" style="font-size:42px">${esc(s.e)}</div></div>`:''}`,
  talk:(s,W,h)=>`${s.h?H(s.h,78,h*.22):''}<div class="grow"></div>${bubs(s.m,s.m.length>4?44:50)}<div class="grow"></div>${P(s.p,44)}`,
  day:(s,W,h)=>`${H(s.h,84,h*.25)}<div class="grow"></div>${dayline(s.i,s.i.length>5?39:43)}<div class="grow"></div>`,
- icon:(s,W,h)=>`<div style="flex:none;height:${h*.5}px;display:flex;align-items:center;justify-content:flex-start">${s.ic=='clock'?clock(h*.25,s.hh||8,s.mm||7):s.ic=='moon'?crescent(h*.22):s.ic=='star'?rosette(h*.24):fingerprint(h*.25)}</div><div class="grow"></div>${H(s.h,112,h*.38)}${P(s.p,46,'margin-top:24px')}`,
+ icon:(s,W,h)=>`<div style="flex:none;height:${h*.5}px;display:flex;align-items:center;justify-content:flex-start">${s.ic=='clock'?clock(h*.25,s.hh??8,s.mm??7):s.ic=='moon'?crescent(h*.22):s.ic=='star'?rosette(h*.24):fingerprint(h*.25)}</div><div class="grow"></div>${H(s.h,112,h*.38)}${P(s.p,46,'margin-top:24px')}`,
  plus:(s,W,h)=>`<img src="assets/plus-lockup-dark.png" style="width:430px;display:block;margin-right:-14px"><div class="grow"></div>${H(s.h,88,h*.27)}<div style="height:26px"></div>${s.i?list(s.i,42):''}${P(s.p,44,'margin-top:24px')}<div class="grow"></div>`,
  occ:(s,W,h)=>`<div class="grow"></div>${H(s.h,150,h*.5)}${P(s.p,50,'margin-top:30px')}`,
  choose:(s,W,h)=>`${H(s.h,88,h*.32)}<div class="grow"></div><div style="display:flex;flex-direction:column;gap:26px">${s.i.map((x,i)=>`<div class="opt" data-b="${i}"><span>${['أ','ب','ج','د'][i]}</span>${esc(x)}</div>`).join('')}</div><div class="grow"></div>`,
@@ -190,7 +190,8 @@ function seek(t){let i=RS.bs.length-1;while(i>0&&t<RS.bs[i].t0-1e-6)i--;if(i!=RS
  const body=C.querySelector('.body');
  // دخول المشهد: انزلاق من اليمين مع خط الدوام (الهوك ظاهر من أول إطار)
  const e=first?1:ez(u/.42);body.style.transform=`translateX(${(1-e)*140}px)`;body.style.opacity=first?1:Math.min(1,u/.18+.01);
- const its=[...C.querySelectorAll('[data-b]')];const st=.45,step=b.t=='vs'?.9:(b.d-1.5)/Math.max(1,its.length);
+ const its=[...C.querySelectorAll('[data-b]')];const st=first?-.5:.45,step=b.t=='vs'?.9:(b.d-1.5+(first?.6:0))/Math.max(1,its.length); // أول مشهد: أول عنصر ظاهر من الإطار صفر
+
  its.forEach((el,k)=>{const a=ezb((u-st-k*step)/.4);el.style.opacity=Math.min(1,Math.max(0,(u-st-k*step)/.16));if(el.dataset.strike!==undefined){el.style.opacity=1;el.querySelector('.strk').style.setProperty('--k',100*ez((u-st-k*step)/.45)+'%')}else el.style.transform=`translateY(${(1-a)*46}px)`});
  const c=C.querySelector('[data-count]');if(c){const N=c.dataset.count,num=parseFloat(N.replace(/[^\d.]/g,''));const q=ez((u-.2)/1.1);const v=Number.isInteger(num)?Math.round(num*q):(num*q).toFixed(1);c.textContent=N.replace(/[\d.]+/,v)}
  const ph=C.querySelector('[data-photo]');if(ph)ph.style.transform=`scale(${1.02+.06*u/b.d})`;

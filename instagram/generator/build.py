@@ -43,6 +43,8 @@ def posts(P,d):
     ps,row,T,dt=plan(d)
     for i,(p,t) in enumerate(ps):
         dr=f"{OUT}/posts/{d['date']}-{i+1}"; os.makedirs(dr,exist_ok=True); n=len(p['slides'])
+        for x in os.listdir(dr):  # شرائح قديمة زائدة من نسخة سابقة لنفس اليوم
+            if x.endswith('.jpg') and int(x[:2])>n: os.remove(f'{dr}/{x}')
         for k,s in enumerate(p['slides']):
             tn='plus' if s['t']=='plus' else t; o=dict(tone=tn,pos=i+1,row=row)
             if n>1:

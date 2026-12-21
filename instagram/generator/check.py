@@ -4,7 +4,7 @@ import json,os,re,sys,glob,subprocess,datetime,difflib
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__)); O=os.path.dirname(H); a,b=(sys.argv[1:3]+['2027-01-01','2027-03-31'])[:2] if len(sys.argv)>2 else ('2027-01-01','2027-03-31')
 D=json.load(open(H+'/content.json'))['days']; A=json.load(open(H+'/assets/ayat.json')); bad=[]
-BAN=['سحاب','الأسعار نهائية','بدون إنترنت','بدون انترنت','تطويرات','بريدة','القصيم','محمد','جسر','زين اتش','ميناتل','بيزات','ستي سنتر','سيتي سنتر','بيج ماسل','عناية الرجل','99','QR','كيو آر','1,999','1999','2,499','2499','4,200','6,500','1,299','699','588','تطبيق الجوال','حمّل التطبيق','لكل الموظفين','الصفراء','عميل قال','عملاؤنا','يرفع مباشرة','رفع مباشر','تصويت','ستيكر']
+BAN=['سحاب','الأسعار نهائية','بدون إنترنت','بدون انترنت','تطويرات','بريدة','القصيم','محمد','جسر','زين اتش','ميناتل','بيزات','ستي سنتر','سيتي سنتر','بيج ماسل','عناية الرجل','99','QR','كيو آر','1,999','1999','2,499','2499','4,200','6,500','1,299','699','588','تطبيق الجوال','حمّل التطبيق','لكل الموظفين','الصفراء','عميل قال','عملاؤنا','يرفع مباشرة','رفع مباشر','تصويت','ستيكر','دوام المرن','دوام مرن','1.53','التطبيق','تطبيق ','رقم الجوال','برقم جوال']
 def walk(x):
     if isinstance(x,dict):
         for k,v in x.items():
@@ -15,6 +15,25 @@ def walk(x):
 want=[str(datetime.date(2027,1,1)+datetime.timedelta(i)) for i in range(90)]
 if [d['date'] for d in D]!=want: bad.append('تواريخ ناقصة')
 heads=[]
+WD=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']; MN={'يناير':1,'فبراير':2,'مارس':3}
+def tables(x):
+    if isinstance(x,dict):
+        if 'r' in x: yield x['r']
+        for v in x.values(): yield from tables(v)
+    elif isinstance(x,list):
+        for v in x: yield from tables(v)
+def N(t):
+    m=re.fullmatch(r'([+\-×]?)\s*([\d,]+)(?:\s*(?:يوم|ساعة|دقيقة|أيام))?',t.strip()); return (m[1],float(m[2].replace(',',''))) if m else None
+for d in D: # منطق: يوم الأسبوع مقابل التاريخ، وجمع الجداول
+    for t in walk(d):
+        for m in re.finditer(r'(%s)\s+(\d+)\s+(يناير|فبراير|مارس)'%'|'.join(WD),t):
+            if WD[datetime.date(2027,MN[m[3]],int(m[2])).weekday()]!=m[1]: bad.append((d['date'],'يوم لا يطابق التاريخ',m[0]))
+    for r in tables(d):
+        v=[N(z.split('|')[1]) for z in r]
+        if None in v or len(v)<3 or r[-1][0]!='=': continue
+        A1=[q if o!='-' else -q for o,q in v[:-1]]; z=v[-1][1]; ok={sum(A1),A1[0]-A1[1],A1[1]-A1[0],A1[0]*A1[1]}
+        if len(A1)==3: ok|={A1[1]*A1[2]}
+        if z not in ok and z!=A1[0]: bad.append((d['date'],'جمع الجدول',r))
 for d in D:
     for t in walk(d):
         for w in BAN:
