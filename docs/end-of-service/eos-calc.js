@@ -3,8 +3,8 @@
  * نفس معادلات الصفحة بدون تغيير، منقولة لملف مستقل عشان تنختبر (tests/end-of-service.test.js).
  * بدون مكتبات. في المتصفح: window.SahlaEOS، وفي Node: module.exports.
  *
- * - مدة الخدمة: من تاريخ المباشرة إلى آخر يوم عمل (يُحسب آخر يوم)، سنوات = س + ش/12 + ي/365،
- *   ناقص أيام الغياب بدون أجر ÷ 365.
+ * - مدة الخدمة: من تاريخ المباشرة إلى آخر يوم عمل (يُحسب آخر يوم) ناقص أيام الغياب بدون أجر.
+ *   السنوات = السنوات الكاملة + أيام السنة الجارية ÷ عدد أيامها (365 أو 366)، مثل برنامج سهلة HR بالضبط.
  * - المادة 84: نصف أجر شهر عن كل سنة من أول 5 سنوات، وأجر شهر عن كل سنة بعدها، على آخر أجر.
  * - المادة 85 (استقالة): أقل من سنتين لا شيء، سنتين حتى 5 الثلث، أكثر من 5 وأقل من 10 الثلثان، 10 فأكثر كاملة.
  * - المادة 87 وباقي الحالات غير الاستقالة: كاملة. الفصل وفق المادة 80: لا شيء.
@@ -37,6 +37,19 @@
     return { y: y, m: m, d: d };
   }
 
+  // نفس اليوم بعد n سنة (29 فبراير يصير 1 مارس في السنة العادية)
+  function addYears(t, n) {
+    var d = new Date(t);
+    return Date.UTC(d.getUTCFullYear() + n, d.getUTCMonth(), d.getUTCDate());
+  }
+  function serviceYears(start, end, excl) {
+    var x = end + DAY - excl * DAY, n = 0;
+    if (x <= start) return 0;
+    while (addYears(start, n + 1) <= x) n++;
+    var a = addYears(start, n), b = addYears(start, n + 1);
+    return n + (x - a) / (b - a);
+  }
+
   function pos(v) { var n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
 
   // نسبة الاستحقاق حسب سبب الانتهاء ومدة الخدمة
@@ -63,7 +76,7 @@
     var wage = basic + pos(input.housing) + pos(input.transport) + pos(input.other);
     var sp = span(s, e);
     var excl = Math.floor(pos(input.excl));
-    var years = Math.max(0, sp.y + sp.m / 12 + sp.d / 365 - excl / 365);
+    var years = serviceYears(s, e, excl);
     var y5 = Math.min(years, 5), yRest = Math.max(0, years - 5);
     var full = (y5 * 0.5 + yRest) * wage;
     var ratio = ratioFor(input.reason, years);
@@ -77,5 +90,5 @@
     };
   }
 
-  return { parse: parse, span: span, ratioFor: ratioFor, calculate: calculate };
+  return { parse: parse, span: span, serviceYears: serviceYears, ratioFor: ratioFor, calculate: calculate };
 });

@@ -18,7 +18,7 @@ test('مدة الخدمة تحسب آخر يوم عمل', () => {
   close(EOS.calculate({ basic: 1000, start: '2020-01-01', end: '2022-12-31', reason: 'full' }).years, 3);
   const h = EOS.span(EOS.parse('2020-01-01'), EOS.parse('2023-06-30'));
   assert.deepEqual([h.y, h.m, h.d], [3, 6, 0]);
-  close(EOS.calculate({ basic: 1000, start: '2020-01-01', end: '2023-06-30', reason: 'full' }).years, 3.5);
+  close(EOS.calculate({ basic: 1000, start: '2020-01-01', end: '2023-06-30', reason: 'full' }).years, 3 + 181 / 365); // 1 يناير إلى 30 يونيو = 181 يوم، مثل البرنامج
   const d = EOS.span(EOS.parse('2024-03-10'), EOS.parse('2024-03-24'));
   assert.deepEqual([d.y, d.m, d.d], [0, 0, 15]);
 });
@@ -39,14 +39,14 @@ test('المادة 84: انتهاء العقد بعد 12 سنة، أجر 10,000 
   close(r.due, 95000);
 });
 
-test('المادة 84: أجزاء السنة بنسبتها (3.5 سنة، أجر 6,000 = 10,500)', () => {
+test('المادة 84: أجزاء السنة بنسبتها (3 سنوات و181 يوم، أجر 6,000)', () => {
   const r = EOS.calculate({ basic: 6000, start: '2020-01-01', end: '2023-06-30', reason: 'full' });
-  close(r.due, 10500);
+  close(r.due, (3 + 181 / 365) * 0.5 * 6000);
 });
 
 test('المادة 85: استقالة قبل سنتين = لا شيء', () => {
   const r = EOS.calculate({ basic: 6000, start: '2022-01-01', end: '2023-06-30', reason: 'resign' });
-  close(r.full, 4500);
+  close(r.full, (1 + 181 / 365) * 0.5 * 6000);
   assert.equal(r.ratio, 0);
   close(r.due, 0);
 });

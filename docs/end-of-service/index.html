@@ -379,7 +379,7 @@ footer.sf .wrap{display:block}
     const yrs = v => '<span class="num">' + v.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 4 }) + '</span>';
     const ratioSym = ratio === 1 ? '1' : ratio === 0 ? '0' : ratio < .5 ? '⅓' : '⅔';
     const steps = [
-      '<li><span><b>مدة الخدمة:</b> ' + ymd(s, e) + (c.excl ? ' ناقص ' + c.excl + ' يوم غياب بدون أجر' : '') + '<span class="calcline">بالسنوات: ' + yrs(years) + ' (كل شهر ÷ 12، وكل يوم ÷ 365)</span></span></li>',
+      '<li><span><b>مدة الخدمة:</b> ' + ymd(s, e) + (c.excl ? ' ناقص ' + c.excl + ' يوم غياب بدون أجر' : '') + '<span class="calcline">بالسنوات: ' + yrs(years) + ' (سنوات كاملة + أيام السنة الأخيرة ÷ 365)</span></span></li>',
       '<li><span><b>الأجر المعتمد:</b> الأساسي + البدلات الثابتة<span class="calcline">= ' + n(wage) + ' ريال</span></span></li>',
       '<li><span><b>أول 5 سنوات (نصف شهر لكل سنة):</b><span class="calcline">' + yrs(y5) + ' × ' + n(wage / 2) + ' = ' + n(c.first5Amount) + ' ريال</span></span></li>',
       (yRest ? '<li><span><b>ما بعد 5 سنوات (شهر لكل سنة):</b><span class="calcline">' + yrs(yRest) + ' × ' + n(wage) + ' = ' + n(c.after5Amount) + ' ريال</span></span></li>' : ''),
