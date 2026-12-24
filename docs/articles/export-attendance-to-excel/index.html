@@ -546,10 +546,26 @@ footer.sf .wrap{display:block}
 <h2>الطريقة 3: برنامج حضور ورواتب</h2>
 <p>هنا البرنامج يسحب من الجهاز لحاله، ويطبّق الدوام والورديات وفترة السماح، ويعطيك تقرير شهري فيه أيام الحضور والغياب ودقايق التأخير وساعات الإضافي لكل موظف، وتصدّره Excel بضغطة. ونفس الأرقام تدخل في مسير الرواتب بدون ما تنقلها بيدك.</p>
 <p>هذا اللي يسويه سهلة HR: يسحب من أجهزة ZKTeco على شبكتك، ويحسب التأخير والغياب والإضافي على الدوام، ويبني المسير من الحضور. تجربه 14 يوم مجاناً من <a href="/">الصفحة الرئيسية</a>. ولو تبغى جدول جاهز تعبّيه بيدك، عندنا <a href="/attendance-sheet-template/">نموذج كشف حضور</a>.</p>
+<p><img loading="lazy" src="/img/reports-d.webp" srcset="/img/reports-d-960.webp 960w, /img/reports-d.webp 1600w" sizes="(max-width:800px) 100vw, 760px" alt="شاشة التقارير في سهلة HR: تقرير الحضور الشهري وتصديره إلى Excel" width="1600" height="1000" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"></p>
+<p style="font-size:14px;opacity:.75;margin-top:-6px">شاشة التقارير في سهلة HR: تقرير الحضور الشهري يتصدّر Excel بدون معادلات.</p>
+
 <h2>مثال: حساب تأخير أسبوع في Excel</h2>
 <p>نفترض الدوام يبدأ 8:00 وفترة السماح 10 دقايق. بعد ما تطلّع أول بصمة لكل يوم من الجدول المحوري:</p>
 <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th style="text-align:right;padding:9px;border-bottom:2px solid var(--line)">اليوم</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--line)">أول بصمة</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--line)">التأخير المحسوب</th></tr><tr><td style="padding:9px;border-bottom:1px solid var(--line)">الأحد</td><td style="padding:9px;border-bottom:1px solid var(--line)">7:56</td><td style="padding:9px;border-bottom:1px solid var(--line)">0</td></tr><tr><td style="padding:9px;border-bottom:1px solid var(--line)">الإثنين</td><td style="padding:9px;border-bottom:1px solid var(--line)">8:07</td><td style="padding:9px;border-bottom:1px solid var(--line)">0 (داخل السماح)</td></tr><tr><td style="padding:9px;border-bottom:1px solid var(--line)">الثلاثاء</td><td style="padding:9px;border-bottom:1px solid var(--line)">8:24</td><td style="padding:9px;border-bottom:1px solid var(--line)">24 دقيقة</td></tr><tr><td style="padding:9px;border-bottom:1px solid var(--line)">الأربعاء</td><td style="padding:9px;border-bottom:1px solid var(--line)">بدون بصمة</td><td style="padding:9px;border-bottom:1px solid var(--line)">غياب أو نسيان، يحتاج مراجعة</td></tr><tr><td style="padding:9px;border-bottom:1px solid var(--line)">الخميس</td><td style="padding:9px;border-bottom:1px solid var(--line)">8:11</td><td style="padding:9px;border-bottom:1px solid var(--line)">11 دقيقة</td></tr></table></div>
 <p>المعادلة: إذا وقت الحضور ناقص بداية الدوام أكبر من فترة السماح، فالتأخير هو الفرق كامل، وإلا صفر. وانتبه ليوم الأربعاء: الخانة الفاضية ما تعني غياب دائماً، ممكن الموظف في إجازة أو مهمة خارجية، وهذي Excel ما يعرفها لحاله.</p>
+<h2>معادلات جاهزة تنسخها</h2>
+<p>نفترض إن عمود A فيه رقم الموظف، وعمود B فيه التاريخ والوقت مع بعض مثل ما طلعوا من الجهاز:</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px">
+<tr><th style="text-align:right;padding:9px;border-bottom:2px solid var(--line)">وش تبغى</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--line)">المعادلة</th></tr>
+<tr><td style="padding:9px;border-bottom:1px solid var(--line)">التاريخ لحاله (عمود C)</td><td style="padding:9px;border-bottom:1px solid var(--line)" dir="ltr">=INT(B2)</td></tr>
+<tr><td style="padding:9px;border-bottom:1px solid var(--line)">الوقت لحاله (عمود D)</td><td style="padding:9px;border-bottom:1px solid var(--line)" dir="ltr">=MOD(B2,1)</td></tr>
+<tr><td style="padding:9px;border-bottom:1px solid var(--line)">أول بصمة للموظف في اليوم</td><td style="padding:9px;border-bottom:1px solid var(--line)" dir="ltr">=MINIFS(D:D,A:A,A2,C:C,C2)</td></tr>
+<tr><td style="padding:9px;border-bottom:1px solid var(--line)">آخر بصمة للموظف في اليوم</td><td style="padding:9px;border-bottom:1px solid var(--line)" dir="ltr">=MAXIFS(D:D,A:A,A2,C:C,C2)</td></tr>
+<tr><td style="padding:9px;border-bottom:1px solid var(--line)">دقايق التأخير (دوام 8:00 وسماح 10 دقايق، وأول بصمة في E2)</td><td style="padding:9px;border-bottom:1px solid var(--line)" dir="ltr">=IF(E2&gt;TIME(8,10,0),ROUND((E2-TIME(8,0,0))*1440,0),0)</td></tr>
+<tr><td style="padding:9px;border-bottom:1px solid var(--line)">ساعات الحضور (آخر بصمة في F2)</td><td style="padding:9px;border-bottom:1px solid var(--line)" dir="ltr">=(F2-E2)*24</td></tr>
+</table></div>
+<p>نسّق عمود التاريخ كتاريخ وعمود الوقت كوقت عشان تطلع القيم مقروءة. و MINIFS و MAXIFS موجودة من Excel 2019 وطالع؛ في النسخ الأقدم استخدم الجدول المحوري. ولو Excel عندك بالواجهة العربية أو فاصل القوائم فيه فاصلة منقوطة، بدّل الفاصلة بين الخانات بفاصلة منقوطة.</p>
+
 <h2>متى Excel يكفي، ومتى لا؟</h2>
 <ul>
 <li><strong>يكفي:</strong> أقل من 15 موظف تقريباً، دوام واحد ثابت، وتقرير مرة في الشهر.</li>
