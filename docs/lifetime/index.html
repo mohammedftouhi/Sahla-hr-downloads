@@ -288,6 +288,15 @@ h2{font-size:38px;line-height:1.3;margin:6px 0 12px}
 .timeline p{margin:4px 0 0;color:var(--tx2);font-size:15px;line-height:1.6}
 
 /* steps */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.who-c{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;color:inherit;text-decoration:none;transition:border-color .3s}
+.who-c:hover{border-color:var(--blue)}
+.who-c h3{margin:0 0 6px;font-size:18px}.who-c p{margin:0 0 12px;color:var(--tx2);font-size:15px}.who-c span{color:var(--blue);font-size:14.5px;font-weight:700}
+.who-t{margin:34px 0 14px;font-size:18px;text-align:center}
+.who-l{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.who-l a{border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:15px;color:var(--tx2);text-decoration:none}
+.who-l a:hover{border-color:var(--blue);color:#fff}
+@media(max-width:900px){.who{grid-template-columns:1fr 1fr}}@media(max-width:460px){.who{grid-template-columns:1fr}}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
 .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;transition:transform .3s var(--ease),border-color .3s}
 .step:hover{transform:translateY(-4px);border-color:rgba(0,184,255,.45)}
@@ -484,6 +493,8 @@ footer .fc{color:var(--tx3)}
 .hx{display:flex;flex-direction:column;margin:20px 0 20px;font-size:62px;line-height:1.14;letter-spacing:-.6px;color:#fff;position:relative}
 .hx-a{font-weight:300;color:rgba(238,242,246,.82)}
 .hx-b{font-weight:700}
+.hx-k{font-size:19px;line-height:1.6;font-weight:500;letter-spacing:0;color:#7fd8ff;margin-bottom:10px}
+@media(max-width:640px){.hx-k{font-size:15.5px;margin-bottom:12px}}
 .hx-o{position:relative;display:inline-block;background:linear-gradient(100deg,#ffffff 0%,#bfefff 30%,#00b8ff 62%,#0a8fd8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:2px}
 .hx-o:before{content:"";position:absolute;inset:18% -14% 4%;z-index:-1;background:radial-gradient(closest-side,rgba(0,184,255,.30),transparent);filter:blur(16px)}
 .hx-o:after{content:"";position:absolute;right:4%;left:4%;bottom:.02em;height:1px;background:linear-gradient(90deg,transparent,rgba(0,184,255,.9),transparent);transform:scaleX(0);transform-origin:center;animation:hxline 1.2s 1s cubic-bezier(.2,.8,.2,1) forwards}
@@ -515,6 +526,7 @@ footer .fc{color:var(--tx3)}
 @media(max-width:640px) and (prefers-reduced-motion:reduce){.hx:after{animation:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "سهلة HR — النسخة الدائمة", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows 10, Windows 11", "url": "https://hr.sahla-sa.com/lifetime/", "inLanguage": "ar-SA", "description": "برنامج شؤون موظفين وحضور وانصراف ورواتب بترخيص دائم بدون اشتراك، يعمل على جهاز المنشأة أو سيرفرها.", "offers": [{"@type": "Offer", "name": "نسخة الكمبيوتر (حتى 200 موظف)", "price": "1999", "priceCurrency": "SAR", "priceValidUntil": "2027-01-10", "availability": "https://schema.org/InStock", "url": "https://hr.sahla-sa.com/lifetime/#pricing"}, {"@type": "Offer", "name": "نسخة السيرفر (حتى 500 موظف)", "price": "2499", "priceCurrency": "SAR", "priceValidUntil": "2027-01-10", "availability": "https://schema.org/InStock", "url": "https://hr.sahla-sa.com/lifetime/#pricing"}, {"@type": "Offer", "name": "سهلة بلس 25 — اشتراك سنوي (حتى 25 موظف)", "price": "699", "priceCurrency": "SAR", "availability": "https://schema.org/InStock", "url": "https://hr.sahla-sa.com/lifetime/#plus", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "699", "priceCurrency": "SAR", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}}, {"@type": "Offer", "name": "سهلة بلس 75 — اشتراك سنوي (حتى 75 موظف)", "price": "1299", "priceCurrency": "SAR", "availability": "https://schema.org/InStock", "url": "https://hr.sahla-sa.com/lifetime/#plus", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "1299", "priceCurrency": "SAR", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}}, {"@type": "Offer", "name": "سهلة بلس 150 — اشتراك سنوي (حتى 150 موظف)", "price": "1999", "priceCurrency": "SAR", "availability": "https://schema.org/InStock", "url": "https://hr.sahla-sa.com/lifetime/#plus", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "1999", "priceCurrency": "SAR", "unitCode": "ANN", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "ANN"}}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "سهلة HR", "item": "https://hr.sahla-sa.com/"}, {"@type": "ListItem", "position": 2, "name": "برنامج حضور ورواتب بدون اشتراك", "item": "https://hr.sahla-sa.com/lifetime/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل البرنامج يوقف بعد 180 يوم أو إذا ما اشتركت في «سهلة بلس»؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. البرنامج ما يقفل أبداً، ويكمل شغال بكل بياناتك على الإصدارات اللي نزلت خلال فترة الدعم. الدعم والتحديثات مجانية 180 يوم من الشراء، وبعدها تجي مع «سهلة بلس» السنوية. وإذا ما جددت «سهلة بلس» تتوقف مزاياه بس بعد 7 أيام سماح، وكل شي ثاني يكمل شغال."}}, {"@type": "Question", "name": "كيف توصل تنبيهات الإيميل والواتساب للموظفين؟", "acceptedAnswer": {"@type": "Answer", "text": "تربط بريد منشأتك بالبرنامج مرة وحدة (Gmail أو Google Workspace أو Microsoft 365 أو Zoho)، ونساعدك في ضبطه في جلسة التفعيل. والواتساب تربط له رقم بمسح رمز QR من جوالك (يُفضّل رقم غير رقم المنشأة الأساسي). بعدها البرنامج يرسل تلقائياً للموظف إذا تأخر أو ما بصم أو طلع بدري، ويرسل له قرار الإجازة والسلفة وقسيمة الراتب أول ما تُعتمد، ويرحّب بالموظف الجديد ويوصله التعاميم. والموظف يكتب «قسيمتي» أو «رصيدي» في الواتساب ويجيه الرد تلقائياً."}}, {"@type": "Question", "name": "هل يحتاج إنترنت؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. البرنامج يشتغل على جهازك أو سيرفرك داخل شبكتك. الإنترنت تحتاجه بس لتنبيهات وطلبات الواتساب والإيميل، ولمزايا «سهلة بلس» (البصمة من الجوال والدخول من أي مكان والربط المحاسبي) إذا اشتركت فيها."}}, {"@type": "Question", "name": "لو زاد عدد موظفيني عن 200؟", "acceptedAnswer": {"@type": "Answer", "text": "تقدر تترقى من نسخة الكمبيوتر إلى السيرفر وتدفع الفرق بس (500 ريال)."}}, {"@type": "Question", "name": "يشتغل مع جهاز البصمة اللي عندي؟", "acceptedAnswer": {"@type": "Answer", "text": "البرنامج يسحب الحضور من أجهزة البصمة على نفس الشبكة مثل ZKTeco، ويقرأ من ZKBioTime، ويقدر يستورد ملف بصمات. جرّبه 14 يوم على جهازك وتأكد بنفسك."}}, {"@type": "Question", "name": "عندي موظفين ميدانيين ما يوصلون لجهاز البصمة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، مع «سهلة بلس» السنوية: الموظف يبصم من جواله برابط شخصي داخل نطاق الفرع مع سيلفي يطابق وجهه، وتشوف موقع بصمته. البرنامج نفسه ما يحتاجها، وإذا ما جددت «سهلة بلس» يكمل شغال عادي."}}, {"@type": "Question", "name": "عندي فروع في مدن ثانية؟", "acceptedAnswer": {"@type": "Answer", "text": "البرنامج يسحب من أجهزة البصمة اللي على نفس الشبكة. ومع «سهلة بلس» موظفين الفروع البعيدة يبصمون من الجوال، وتفتح البرنامج من أي مكان برمز تحقق إضافي (3 أو 5 أو بلا حد مستخدمين حسب الدرجة). كلّمنا على الواتساب ونرتّب معك الأنسب لفروعك."}}, {"@type": "Question", "name": "هل يرتبط مع البرنامج المحاسبي؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، مع «سهلة بلس» السنوية: يرتبط مع Odoo وقيود ووافق وZoho Books ودفترة، أو أي برنامج محاسبي عبر ملف JSON، وكل علامة تُربط بشركتها في البرنامج المحاسبي."}}, {"@type": "Question", "name": "هل يحسب التأمينات وملف حماية الأجور؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، المسير يحسب حصة الموظف والمنشأة في التأمينات الاجتماعية حسب النسب المحدّثة، وبالأيام للي يباشر أو يترك وسط الشهر، ويجهّز ملف حماية الأجور، والرفع على مدد يكون من حسابك."}}, {"@type": "Question", "name": "أقدر أدير أكثر من شركة أو فرع؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، في نسخة السيرفر تضيف أكثر من شركة، ولكل شركة سجلها وفروعها ومسيرها المستقل."}}, {"@type": "Question", "name": "هل بياناتي آمنة لو تعطل الجهاز؟", "acceptedAnswer": {"@type": "Answer", "text": "البرنامج ياخذ نسخة احتياطية تلقائية كل يوم على جهازك، ونسخة على قرص ثاني إذا موجود، وعلى Google Drive حق منشأتك إذا ربطته (مشفّرة وما تمر علينا). ولو تعطل الجهاز تثبّت البرنامج على جهاز جديد وتسترجع آخر نسخة."}}, {"@type": "Question", "name": "كيف أدفع وأستلم الترخيص؟", "acceptedAnswer": {"@type": "Answer", "text": "تواصل معنا على الواتساب، ترسل رقم التثبيت ويوصلك رقم الترخيص خلال يوم عمل من الدفع، ونثبّت لك البرنامج ونربط جهاز البصمة في جلسة مجانية عن بُعد."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://hr.sahla-sa.com/#org", "name": "سهلة HR", "alternateName": ["Sahla HR", "برنامج سهلة HR"], "url": "https://hr.sahla-sa.com/lifetime/", "logo": "https://hr.sahla-sa.com/img/logo-dark.png", "telephone": "+966538000892", "sameAs": ["https://www.instagram.com/sahla.hr/", "https://sahla-sa.com/"], "contactPoint": [{"@type": "ContactPoint", "telephone": "+966538000892", "contactType": "sales", "areaServed": "SA", "availableLanguage": ["ar", "en"], "url": "https://wa.me/966538000892"}, {"@type": "ContactPoint", "telephone": "+966538000892", "contactType": "technical support", "areaServed": "SA", "availableLanguage": ["ar", "en"], "url": "https://wa.me/966538000892"}]}</script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -544,7 +556,7 @@ footer .fc{color:var(--tx3)}
     <nav aria-label="أقسام الصفحة">
       <a href="#email">التنبيهات</a><a href="#features">المزايا</a><a href="#pricing">الأسعار</a><a href="#faq">الأسئلة</a>
     </nav>
-    <a class="btn btn-wa js-wa" data-msg="السلام عليكم، جاي من صفحة النسخة الدائمة لسهلة HR وأبي أستفسر" href="#"><svg><use href="#wa"/></svg><span>تواصل واتساب</span></a>
+    <a class="btn btn-wa js-wa" data-msg="السلام عليكم، شفت صفحة سهلة HR وأبي أستفسر" href="https://wa.me/966538000892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%B3%D9%87%D9%84%D8%A9%20HR%20%D9%88%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" rel="noopener"><svg><use href="#wa"/></svg><span>تواصل واتساب</span></a>
   </div>
 </header>
 
@@ -555,7 +567,7 @@ footer .fc{color:var(--tx3)}
   <div class="wrap">
     <div class="hero-in">
       <span class="pill"><i></i>جديد: إضافة «سهلة بلس» الاختيارية</span>
-      <h1 class="hx"><i class="hx-fr" aria-hidden="true"></i><span class="hx-a">كل شؤون موظفينك</span> <span class="hx-b">في برنامج واحد <span class="hx-o">ملكك</span></span></h1>
+      <h1 class="hx"><i class="hx-fr" aria-hidden="true"></i><span class="hx-k">برنامج شؤون الموظفين والحضور والرواتب للمنشآت السعودية</span> <span class="hx-a">كل شؤون موظفينك</span> <span class="hx-b">في برنامج واحد <span class="hx-o">ملكك</span></span></h1>
       <p class="lead">الحضور والبصمة والرواتب وتنبيهات الموظف على الواتساب، على جهازك أو سيرفرك. <b>تدفع مرة وحدة، بدون اشتراك شهري.</b></p>
       <div class="cta">
         <button class="btn btn-blue js-dl" type="button" data-mob="أرسل لي رابط التحميل"><svg><use href="#dl"/></svg><span class="lbl">حمّل التجربة المجانية 14 يوم</span></button>
@@ -600,7 +612,7 @@ footer .fc{color:var(--tx3)}
   <div class="wrap">
     <div class="center">
       <span class="kicker rv">شوف البرنامج في دقيقة</span>
-      <h2 class="rv" style="--d:1">جولة سريعة في سهلة HR</h2>
+      <h2 class="rv" style="--d:1">جولة سريعة في برنامج سهلة HR</h2>
       <p class="rv" style="--d:2">من البصمة إلى مسير الرواتب، مع إضافة «سهلة بلس» الاختيارية… والبرنامج يشتغل كامل بدونها.</p>
     </div>
     <div class="vid-box rv" style="--d:2">
@@ -680,19 +692,19 @@ footer .fc{color:var(--tx3)}
 
     <div class="rv" style="--d:4">
     <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
-      <div class="txt"><h3>الحضور يوصلك من جهاز البصمة مباشرة</h3>
+      <div class="txt"><h3>برنامج حضور وانصراف يسحب من جهاز البصمة مباشرة</h3>
         <p>اسحب البصمات من أجهزة البصمة على شبكتك، أو استورد ملف، والبرنامج يرتّب لك كشف اليوم.</p>
         <ul class="ticks"><li>التأخير والخروج المبكر والإضافي محسوبة</li><li>الغياب والإجازات واضحة في الكشف</li><li>ورديات متعددة ودوام رمضان</li><li>«غير مطالب بالبصمة» للمدير والسائق</li></ul></div>
       <div class="shot"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width:640px)" srcset="/img/attendance-m.webp"><img loading="lazy" src="/img/attendance-d.webp" srcset="/img/attendance-d-960.webp 960w, /img/attendance-d.webp 1600w" sizes="(max-width:980px) 100vw, 700px" alt="شاشة الحضور والانصراف" width="1600" height="1000"></picture></div>
     </div>
     <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-      <div class="txt"><h3>المسير جاهز بضغطة</h3>
+      <div class="txt"><h3>برنامج رواتب: المسير جاهز بضغطة</h3>
         <p>الأساسي والبدلات والإضافي والخصومات والسلف والتأمينات في مسير واحد تراجعه وتعتمده.</p>
         <ul class="ticks"><li>خصم التأخير والغياب تلقائياً</li><li>التأمينات الاجتماعية بالنسب المحدّثة وبالأيام لمن يباشر أو يترك</li><li>ملف حماية الأجور وطباعة المسير</li></ul></div>
       <div class="shot"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width:640px)" srcset="/img/payroll-run-m.webp"><img loading="lazy" src="/img/payroll-run-d.webp" srcset="/img/payroll-run-d-960.webp 960w, /img/payroll-run-d.webp 1600w" sizes="(max-width:980px) 100vw, 700px" alt="شاشة مسير الرواتب" width="1600" height="1000"></picture></div>
     </div>
     <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-      <div class="txt"><h3>ملف كامل لكل موظف</h3>
+      <div class="txt"><h3>إدارة شؤون الموظفين: ملف كامل لكل موظف</h3>
         <p>البيانات والعقد والوثائق والإجازات والجزاءات والخطابات في مكان واحد.</p>
         <ul class="ticks"><li>تنبيه قبل انتهاء الإقامة والعقود والوثائق</li><li><b>تكلفة الموظف على الشركة</b>: تأمين وإقامة وسكن وتأشيرة ونقل كفالة، موزّعة على فترة التقرير</li><li>استيراد الموظفين من Excel</li><li>خطابات جاهزة للطباعة</li></ul></div>
       <div class="shot"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width:640px)" srcset="/img/employee-m.webp"><img loading="lazy" src="/img/employee-d.webp" srcset="/img/employee-d-960.webp 960w, /img/employee-d.webp 1600w" sizes="(max-width:980px) 100vw, 700px" alt="ملف الموظف" width="1600" height="1000"></picture></div>
@@ -798,6 +810,18 @@ footer .fc{color:var(--tx3)}
   </div>
 </section>
 
+<section id="who">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker rv">يناسب مين؟</span>
+      <h2 class="rv" style="--d:1;margin-bottom:28px">برنامج موظفين يمشي مع نشاطك</h2>
+    </div>
+    <div class="who"><a class="who-c rv" style="--d:1" href="/restaurants/"><h3>المطاعم والكافيهات</h3><p>ورديات صباح ومسا، وحضور كل فرع</p><span>التفاصيل ←</span></a><a class="who-c rv" style="--d:2" href="/clinics/"><h3>العيادات والمجمعات الطبية</h3><p>دوام فترتين، ووثائق تنتهي بمواعيدها</p><span>التفاصيل ←</span></a><a class="who-c rv" style="--d:3" href="/field-workers/"><h3>المقاولات والعمالة الميدانية</h3><p>حضور من موقع العمل ورواتب بالأيام</p><span>التفاصيل ←</span></a><a class="who-c rv" style="--d:4" href="/hr-software/"><h3>الشركات والمؤسسات</h3><p>ملفات وإجازات ورواتب في مكان واحد</p><span>التفاصيل ←</span></a></div>
+    <h3 class="rv who-t">اعرف أكثر أو احسب بنفسك</h3>
+    <nav class="who-l rv" aria-label="صفحات البرنامج والحاسبات"><a href="/attendance/">برنامج حضور وانصراف</a><a href="/payroll/">برنامج رواتب</a><a href="/hr-software/">برنامج شؤون الموظفين</a><a href="/zkteco/">برنامج سحب البصمة من أجهزة ZKTeco</a><a href="/mobile-attendance/">بصمة الجوال للموظفين</a><a href="/end-of-service/">حاسبة نهاية الخدمة</a><a href="/overtime-calculator/">حاسبة الأوفر تايم</a><a href="/leave-calculator/">حاسبة رصيد الإجازات</a><a href="/gosi-calculator/">حاسبة التأمينات</a><a href="/final-settlement-template/">نموذج مخالصة نهائية</a></nav>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <div class="center"><span class="kicker rv">أسئلة شائعة</span><h2 class="rv" style="--d:1;margin-bottom:32px">قبل ما تقرر</h2></div>
@@ -822,10 +846,10 @@ footer .fc{color:var(--tx3)}
   <div class="aurora" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap">
     <h2 class="rv">برنامجك. بياناتك. للأبد.</h2>
-    <p class="sub rv" style="--d:1;margin-inline:auto">جرّبه 14 يوم مجاناً، أو كلّمنا على الواتساب ونجاوب على أسئلتك. محتار بين الأنواع؟ اقرأ <a href="/articles/best-attendance-software-saudi/" style="text-decoration:underline">كيف تختار برنامج الحضور المناسب</a>، أو <a href="/articles/cloud-hr-vs-lifetime/" style="text-decoration:underline">مقارنتنا مع البرامج السحابية</a>، أو <a href="/articles/offline-attendance-software/" style="text-decoration:underline">برنامج حضور بدون إنترنت</a>.</p>
+    <p class="sub rv" style="--d:1;margin-inline:auto">جرّبه 14 يوم مجاناً، أو كلّمنا على الواتساب ونجاوب على أسئلتك. محتار بين الأنواع؟ اقرأ <a href="/articles/best-attendance-software-saudi/" style="text-decoration:underline">كيف تختار برنامج الحضور المناسب</a>، أو <a href="/articles/cloud-hr-vs-lifetime/" style="text-decoration:underline">مقارنتنا مع برامج الاشتراك</a>، أو <a href="/articles/offline-attendance-software/" style="text-decoration:underline">برنامج حضور بدون إنترنت</a>.</p>
     <div class="cta rv" style="--d:2">
       <button class="btn btn-blue js-dl" type="button" data-mob="أرسل لي رابط التحميل"><svg><use href="#dl"/></svg><span class="lbl">حمّل التجربة المجانية</span></button>
-      <a class="btn btn-wa js-wa" data-msg="السلام عليكم، جاي من صفحة النسخة الدائمة لسهلة HR وأبي أستفسر" href="#"><svg><use href="#wa"/></svg>تواصل واتساب</a>
+      <a class="btn btn-wa js-wa" data-msg="السلام عليكم، شفت صفحة سهلة HR وأبي أستفسر" href="https://wa.me/966538000892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%B3%D9%87%D9%84%D8%A9%20HR%20%D9%88%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" rel="noopener"><svg><use href="#wa"/></svg>تواصل واتساب</a>
     </div>
   </div>
 </section>
@@ -835,15 +859,15 @@ footer .fc{color:var(--tx3)}
   <div class="wrap">
     <img src="/img/logo-dark.png" alt="سهلة HR" width="68" height="34" loading="lazy">
     <nav class="fl" aria-label="روابط">
-      <a href="#features">المزايا</a><a href="#pricing">الأسعار</a><a href="/articles/">المقالات</a><a href="/zkteco/">أجهزة البصمة</a><a href="/privacy/">سياسة الخصوصية</a><a class="js-wa" data-msg="السلام عليكم، جاي من صفحة النسخة الدائمة لسهلة HR وأبي أستفسر" href="#">واتساب</a>
+      <a href="#features">المزايا</a><a href="#pricing">الأسعار</a><a href="/articles/">المقالات</a><a href="/zkteco/">أجهزة البصمة</a><a href="/privacy/">سياسة الخصوصية</a><a class="js-wa" data-msg="السلام عليكم، شفت صفحة سهلة HR وأبي أستفسر" href="https://wa.me/966538000892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%B3%D9%87%D9%84%D8%A9%20HR%20%D9%88%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" rel="noopener">واتساب</a>
     </nav>
-    <span class="fc"><span dir="ltr">0538000892</span> · © 2026 سهلة HR</span>
+    <span class="fc"><a href="/contact/">تواصل معنا</a> · واتساب <a href="https://wa.me/966538000892" rel="noopener"><span dir="ltr">0538000892</span></a> · © 2026 سهلة HR</span>
   </div>
 </footer>
 
 <div class="fab" id="fab">
   <button class="btn btn-blue js-dl" type="button" data-mob="رابط التحميل"><svg><use href="#dl"/></svg><span class="lbl">جرّب مجاناً</span></button>
-  <a class="btn btn-wa js-wa" data-msg="السلام عليكم، جاي من صفحة النسخة الدائمة لسهلة HR وأبي أستفسر" href="#"><svg><use href="#wa"/></svg>واتساب</a>
+  <a class="btn btn-wa js-wa" data-msg="السلام عليكم، شفت صفحة سهلة HR وأبي أستفسر" href="https://wa.me/966538000892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%B3%D9%87%D9%84%D8%A9%20HR%20%D9%88%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" rel="noopener"><svg><use href="#wa"/></svg>واتساب</a>
 </div>
 
 <dialog id="dlg" aria-labelledby="dlgT">
@@ -866,7 +890,7 @@ footer .fc{color:var(--tx3)}
       <span aria-hidden="true" style="position:absolute;top:0;right:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none"><input name="hpx_f2" tabindex="-1" autocomplete="new-password"></span>
       <p class="err" id="lerr" role="alert"></p>
       <button class="btn btn-blue go" type="submit" id="lgo"><svg><use href="#dl"/></svg><span>حمّل البرنامج الآن</span></button>
-      <a class="alt-wa js-wa" data-msg="السلام عليكم، أبي رابط تجربة سهلة HR — النسخة الدائمة" href="#">أو كلّمنا على الواتساب ←</a>
+      <a class="alt-wa js-wa" data-msg="السلام عليكم، أبي رابط تجربة سهلة HR — النسخة الدائمة" href="https://wa.me/966538000892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%B3%D9%87%D9%84%D8%A9%20HR%20%E2%80%94%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%A6%D9%85%D8%A9" rel="noopener">أو كلّمنا على الواتساب ←</a>
       <p class="priv">بياناتك ما تُشارك مع أي جهة، ونستخدمها للتواصل معك بخصوص البرنامج فقط.</p>
     </form>
 
@@ -892,7 +916,7 @@ footer .fc{color:var(--tx3)}
       <div style="height:6px"></div>
       <div class="two">
         <button class="btn btn-ghost" type="button" id="copy"><span>انسخ الرابط</span></button>
-        <a class="btn btn-wa js-wa" id="mwa" data-msg="السلام عليكم، سجلت في صفحة النسخة الدائمة وأبي رابط التحميل" href="#"><svg><use href="#wa"/></svg>واتساب</a>
+        <a class="btn btn-wa js-wa" id="mwa" data-msg="السلام عليكم، سجلت في صفحة النسخة الدائمة وأبي رابط التحميل" href="https://wa.me/966538000892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B3%D8%AC%D9%84%D8%AA%20%D9%81%D9%8A%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%A6%D9%85%D8%A9%20%D9%88%D8%A3%D8%A8%D9%8A%20%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%85%D9%8A%D9%84" rel="noopener"><svg><use href="#wa"/></svg>واتساب</a>
       </div>
     </div>
   </div>
