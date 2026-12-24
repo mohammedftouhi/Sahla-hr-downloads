@@ -546,6 +546,18 @@ footer.sf .wrap{display:block}
 <h2>الطريقة 3: برنامج حضور ورواتب</h2>
 <p>هنا البرنامج يسحب من الجهاز لحاله، ويطبّق الدوام والورديات وفترة السماح، ويعطيك تقرير شهري فيه أيام الحضور والغياب ودقايق التأخير وساعات الإضافي لكل موظف، وتصدّره Excel بضغطة. ونفس الأرقام تدخل في مسير الرواتب بدون ما تنقلها بيدك.</p>
 <p>هذا اللي يسويه سهلة HR: يسحب من أجهزة ZKTeco على شبكتك، ويحسب التأخير والغياب والإضافي على الدوام، ويبني المسير من الحضور. تجربه 14 يوم مجاناً من <a href="/">الصفحة الرئيسية</a>. ولو تبغى جدول جاهز تعبّيه بيدك، عندنا <a href="/attendance-sheet-template/">نموذج كشف حضور</a>.</p>
+<h2>مثال: حساب تأخير أسبوع في Excel</h2>
+<p>نفترض الدوام يبدأ 8:00 وفترة السماح 10 دقايق. بعد ما تطلّع أول بصمة لكل يوم من الجدول المحوري:</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th style="text-align:right;padding:9px;border-bottom:2px solid var(--line)">اليوم</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--line)">أول بصمة</th><th style="text-align:right;padding:9px;border-bottom:2px solid var(--line)">التأخير المحسوب</th></tr><tr><td style="padding:9px;border-bottom:1px solid var(--line)">الأحد</td><td style="padding:9px;border-bottom:1px solid var(--line)">7:56</td><td style="padding:9px;border-bottom:1px solid var(--line)">0</td></tr><tr><td style="padding:9px;border-bottom:1px solid var(--line)">الإثنين</td><td style="padding:9px;border-bottom:1px solid var(--line)">8:07</td><td style="padding:9px;border-bottom:1px solid var(--line)">0 (داخل السماح)</td></tr><tr><td style="padding:9px;border-bottom:1px solid var(--line)">الثلاثاء</td><td style="padding:9px;border-bottom:1px solid var(--line)">8:24</td><td style="padding:9px;border-bottom:1px solid var(--line)">24 دقيقة</td></tr><tr><td style="padding:9px;border-bottom:1px solid var(--line)">الأربعاء</td><td style="padding:9px;border-bottom:1px solid var(--line)">بدون بصمة</td><td style="padding:9px;border-bottom:1px solid var(--line)">غياب أو نسيان، يحتاج مراجعة</td></tr><tr><td style="padding:9px;border-bottom:1px solid var(--line)">الخميس</td><td style="padding:9px;border-bottom:1px solid var(--line)">8:11</td><td style="padding:9px;border-bottom:1px solid var(--line)">11 دقيقة</td></tr></table></div>
+<p>المعادلة: إذا وقت الحضور ناقص بداية الدوام أكبر من فترة السماح، فالتأخير هو الفرق كامل، وإلا صفر. وانتبه ليوم الأربعاء: الخانة الفاضية ما تعني غياب دائماً، ممكن الموظف في إجازة أو مهمة خارجية، وهذي Excel ما يعرفها لحاله.</p>
+<h2>متى Excel يكفي، ومتى لا؟</h2>
+<ul>
+<li><strong>يكفي:</strong> أقل من 15 موظف تقريباً، دوام واحد ثابت، وتقرير مرة في الشهر.</li>
+<li><strong>يتعب:</strong> ورديات متغيرة، دوام على فترتين، أكثر من جهاز أو فرع، أو خصومات تدخل في الراتب.</li>
+<li><strong>الخطر الحقيقي:</strong> معادلة وحدة غلط تخصم على موظف بدون وجه حق، وما تنتبه لها إلا لما يشتكي.</li>
+</ul>
+<h2>كم مرة تنزّل السجلات؟</h2>
+<p>لو تشتغل بالفلاش، نزّل مرة في الأسبوع على الأقل، ولا تنتظر آخر الشهر. لو الجهاز تعطل أو انمسحت ذاكرته، تخسر أسبوع بدل شهر. واحفظ كل ملف باسم فيه التاريخ، ولا تكتب فوق القديم.</p>
 <h2>أخطاء شائعة</h2>
 <ul>
 <li><strong>الملف فاضي:</strong> الفترة اللي اخترتها ما فيها بصمات، أو تاريخ الجهاز غلط. راجع <a href="/articles/fingerprint-records-report-empty/">الجهاز يسجل والتقرير فاضي</a>.</li>
@@ -587,7 +599,7 @@ footer.sf .wrap{display:block}
 <footer class="sf"><div class="wrap">
 <div class="sf-grid">
 <div class="sf-brand"><a href="/" aria-label="سهلة HR"><img src="/img/logo-dark.png" alt="سهلة HR" width="96" height="48" loading="lazy"></a><p>نظام شؤون الموظفين: الحضور والرواتب والإجازات ونهاية الخدمة.</p><div class="sf-soc"><a href="https://wa.me/966538000892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B9%D9%86%20%D8%B3%D9%87%D9%84%D8%A9%20HR" target="_blank" rel="noopener">واتساب</a><a href="https://www.instagram.com/sahla.hr/" target="_blank" rel="noopener" dir="ltr">@sahla.hr</a></div></div>
-<nav class="sf-col" aria-label="البرنامج"><h4>البرنامج</h4><a href="/hr-software/">برنامج شؤون موظفين</a><a href="/attendance/">برنامج حضور وانصراف</a><a href="/payroll/">برنامج رواتب</a><a href="/mobile-attendance/">بصمة الجوال</a><a href="/zkteco/">حضور أجهزة ZKTeco</a><a href="/restaurants/">للمطاعم</a><a href="/field-workers/">للعمالة الميدانية</a><a href="/clinics/">للعيادات</a><a href="/pricing/">الأسعار</a></nav>
+<nav class="sf-col" aria-label="البرنامج"><h4>البرنامج</h4><a href="/hr-software/">برنامج شؤون موظفين</a><a href="/attendance/">برنامج حضور وانصراف</a><a href="/payroll/">برنامج رواتب</a><a href="/mobile-attendance/">بصمة الجوال</a><a href="/zkteco/">حضور أجهزة ZKTeco</a><a href="/restaurants/">للمطاعم</a><a href="/field-workers/">للعمالة الميدانية</a><a href="/clinics/">للعيادات</a><a href="/pricing/">الأسعار</a><a href="/about/">من نحن</a></nav>
 <nav class="sf-col" aria-label="أدوات مجانية"><h4>أدوات مجانية</h4><a href="/end-of-service/">حاسبة نهاية الخدمة</a><a href="/overtime-calculator/">حاسبة الأوفر تايم</a><a href="/leave-calculator/">حاسبة الإجازات</a><a href="/gosi-calculator/">حاسبة التأمينات</a><a href="/net-salary-calculator/">حاسبة الراتب الصافي</a><a href="/salary-certificate-template/">نموذج خطاب تعريف بالراتب</a><a href="/final-settlement-template/">نموذج مخالصة نهائية</a><a href="/articles/">مقالات</a></nav>
 <nav class="sf-col" aria-label="ابدأ"><h4>ابدأ</h4><a href="/">التجربة المجانية</a><a href="/pricing/">الأسعار</a><a href="https://sahla-sa.com/" rel="noopener">متجر سهلة HR</a></nav>
 </div>

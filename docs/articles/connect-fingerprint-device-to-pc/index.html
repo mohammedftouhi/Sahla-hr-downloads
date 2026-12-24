@@ -549,6 +549,23 @@ footer.sf .wrap{display:block}
 <h2>الخطوة 7: اسحب أول حضور وطابق الأرقام</h2>
 <p>اسحب السجلات، وافتح تقرير اليوم. أهم شي هنا إن رقم الموظف في الجهاز يطابق رقمه في البرنامج. لو الموظف رقمه 15 في الجهاز و1015 في البرنامج، البصمات تنسحب بس ما تنحسب لأحد.</p>
 <p>بعدها فعّل السحب التلقائي لو البرنامج يدعمه، عشان ما تسحب يدوي كل يوم.</p>
+<h2>أخطاء يقع فيها أغلب الناس</h2>
+<ul>
+<li><strong>ترك DHCP شغال:</strong> الربط يشتغل أسبوع وبعدها يفصل مع أول انقطاع كهرباء، لأن العنوان تغيّر.</li>
+<li><strong>بوابة غلط:</strong> الجهاز يتصل بالكمبيوتر داخل الشبكة عادي، بس ما يوصل للإنترنت لو احتجته بعدين.</li>
+<li><strong>نفس رقم الجهاز لجهازين:</strong> البصمات تتداخل وما تعرف أي جهاز بصم عليه الموظف.</li>
+<li><strong>الكمبيوتر على واي فاي الضيوف:</strong> شبكة الضيوف معزولة عن الشبكة الداخلية، فما يشوف الجهاز حتى لو العنوان صحيح.</li>
+<li><strong>جدار الحماية:</strong> برنامج الحماية على الكمبيوتر يمنع برنامج الحضور من الخروج للشبكة. اسمح له أول مرة يسألك.</li>
+</ul>
+<h2>كم ياخذ السحب، وكم مرة؟</h2>
+<p>سحب بصمات يوم واحد لخمسين موظف ياخذ ثواني. أول سحب من جهاز قديم فيه سجلات شهور ياخذ دقايق، فخلّه يكمل ولا تقفل البرنامج. بعدها السحب التلقائي كل كم دقيقة يجيب الجديد بس.</p>
+<p>ولو الكمبيوتر انقفل بالليل، ما يضيع شي: البصمات تبقى محفوظة في الجهاز، وتنسحب أول ما يشتغل البرنامج الصبح.</p>
+<h2>بعد الربط: وش تسوي أول يوم؟</h2>
+<ol>
+<li>سجّل موظف واحد في الجهاز وخلّه يبصم، وتأكد إن بصمته ظهرت في البرنامج باسمه.</li>
+<li>اضبط الدوام والورديات قبل ما تعتمد على تقرير التأخير.</li>
+<li>راجع تقرير أول يوم مع المشرف، لأن أخطاء الأرقام تبان من أول يوم.</li>
+</ol>
 <h2>لو الجهاز في فرع ثاني؟</h2>
 <p>الخطوات فوق تشتغل لما الجهاز والكمبيوتر على نفس الشبكة. الفرع البعيد له طريقتين: يا تربط الشبكتين عن طريق فني شبكات، يا تستخدم جهاز يدعم الإرسال عبر الإنترنت (Cloud Server أو ADMS) والجهاز هو اللي يرسل بصماته للبرنامج. التفاصيل في مقال <a href="/articles/remote-branches-attendance/">حضور الفروع البعيدة</a>.</p>
 <h2>الربط ما اشتغل؟</h2>
@@ -589,7 +606,7 @@ footer.sf .wrap{display:block}
 <footer class="sf"><div class="wrap">
 <div class="sf-grid">
 <div class="sf-brand"><a href="/" aria-label="سهلة HR"><img src="/img/logo-dark.png" alt="سهلة HR" width="96" height="48" loading="lazy"></a><p>نظام شؤون الموظفين: الحضور والرواتب والإجازات ونهاية الخدمة.</p><div class="sf-soc"><a href="https://wa.me/966538000892?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%B9%D9%86%20%D8%B3%D9%87%D9%84%D8%A9%20HR" target="_blank" rel="noopener">واتساب</a><a href="https://www.instagram.com/sahla.hr/" target="_blank" rel="noopener" dir="ltr">@sahla.hr</a></div></div>
-<nav class="sf-col" aria-label="البرنامج"><h4>البرنامج</h4><a href="/hr-software/">برنامج شؤون موظفين</a><a href="/attendance/">برنامج حضور وانصراف</a><a href="/payroll/">برنامج رواتب</a><a href="/mobile-attendance/">بصمة الجوال</a><a href="/zkteco/">حضور أجهزة ZKTeco</a><a href="/restaurants/">للمطاعم</a><a href="/field-workers/">للعمالة الميدانية</a><a href="/clinics/">للعيادات</a><a href="/pricing/">الأسعار</a></nav>
+<nav class="sf-col" aria-label="البرنامج"><h4>البرنامج</h4><a href="/hr-software/">برنامج شؤون موظفين</a><a href="/attendance/">برنامج حضور وانصراف</a><a href="/payroll/">برنامج رواتب</a><a href="/mobile-attendance/">بصمة الجوال</a><a href="/zkteco/">حضور أجهزة ZKTeco</a><a href="/restaurants/">للمطاعم</a><a href="/field-workers/">للعمالة الميدانية</a><a href="/clinics/">للعيادات</a><a href="/pricing/">الأسعار</a><a href="/about/">من نحن</a></nav>
 <nav class="sf-col" aria-label="أدوات مجانية"><h4>أدوات مجانية</h4><a href="/end-of-service/">حاسبة نهاية الخدمة</a><a href="/overtime-calculator/">حاسبة الأوفر تايم</a><a href="/leave-calculator/">حاسبة الإجازات</a><a href="/gosi-calculator/">حاسبة التأمينات</a><a href="/net-salary-calculator/">حاسبة الراتب الصافي</a><a href="/salary-certificate-template/">نموذج خطاب تعريف بالراتب</a><a href="/final-settlement-template/">نموذج مخالصة نهائية</a><a href="/articles/">مقالات</a></nav>
 <nav class="sf-col" aria-label="ابدأ"><h4>ابدأ</h4><a href="/">التجربة المجانية</a><a href="/pricing/">الأسعار</a><a href="https://sahla-sa.com/" rel="noopener">متجر سهلة HR</a></nav>
 </div>
