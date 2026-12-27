@@ -1,7 +1,7 @@
 {
-  "version": "1.2.9",
-  "build": 17,
-  "url": "https://hr.sahla-sa.com/app/sahla-hr-1.2.9.apk",
-  "notes_ar": "إصلاح شاشة تسجيل الوجه اللي كانت تعلق أول مرة، وأيقونة جديدة، ورسائل أوضح للموقع والإشعارات.",
-  "notes_en": "Fixed face registration getting stuck the first time, a new icon, and clearer location and notification messages."
+  "version": "1.3.0",
+  "build": 18,
+  "url": "https://hr.sahla-sa.com/app/sahla-hr-1.3.0.apk",
+  "notes_ar": "الكاميرا تفتح أسرع، ورسائل أوضح إذا انقطع النت وقت البصمة",
+  "notes_en": "The camera opens faster, with clearer messages if the connection drops while punching"
 }
