@@ -1,0 +1,21 @@
+@font-face{font-family:B;font-weight:400;src:url(a/fonts/SahlaBlock-Regular.woff2)}@font-face{font-family:B;font-weight:500;src:url(a/fonts/SahlaBlock-Medium.woff2)}@font-face{font-family:B;font-weight:700;src:url(a/fonts/SahlaBlock-Bold.woff2)}@font-face{font-family:B;font-weight:900;src:url(a/fonts/SahlaBlock-Black.woff2)}
+@font-face{font-family:S;font-weight:700;src:url(a/fonts/SahlaSpeed-Bold.woff2)}@font-face{font-family:S;font-weight:900;src:url(a/fonts/SahlaSpeed-Black.woff2)}@font-face{font-family:L;font-weight:900;src:url(a/fonts/SahlaSpeedLines-Black.woff2)}
+@font-face{font-family:Q;font-weight:400;src:url(a/fonts/amiri-arabic-400-normal.woff2)}@font-face{font-family:Q;font-weight:700;src:url(a/fonts/amiri-arabic-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#000;font-family:B;direction:rtl;-webkit-font-smoothing:antialiased;width:1080px;height:1920px;overflow:hidden}
+.sc{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;color:#fff;--acc:#00B8FF;--ink:#fff;--sub:#c3d4ea}
+.sc.lt{color:#06162E;--acc:#007FCB;--ink:#06162E;--sub:#355272}.sc.cy{color:#06162E;--acc:#fff;--ink:#06162E;--sub:#073052}.sc.pl{--acc:#B79DFF}
+.a{position:absolute}.h{font-family:S;font-weight:900;line-height:1.4}.c{color:var(--acc)}
+.bg{position:absolute;inset:-50px;background-size:cover;background-position:center}.fill{position:absolute;inset:0}
+.logo{position:absolute;width:205px;top:266px;z-index:9}.cy .logo,.lt.dk .logo{background:#0A1C38;border-radius:26px;padding:16px 18px;width:226px}
+.grain{position:absolute;inset:0;z-index:8;opacity:.09;mix-blend-mode:overlay;background-image:url(noise.png)}
+.gl{background:rgba(255,255,255,.17);border:2px solid rgba(255,255,255,.3);box-shadow:0 26px 60px rgba(0,0,0,.35);color:#fff}
+.pap{background:#fff;color:#0A1C38}
+.p{font-weight:500;line-height:1.5;color:var(--sub)}
+.dsc{flex:none;display:grid;place-items:center;font-weight:900;background:#00B8FF;color:#06162E}
+@keyframes up{from{opacity:0;transform:translateY(70px)}}@keyframes in{from{opacity:0}}@keyframes zoom{from{transform:scale(1.13)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-170px) scale(.92)}70%{opacity:1;transform:translateY(12px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.55)}65%{opacity:1;transform:scale(1.05)}}
+@keyframes sr{from{opacity:0;transform:translateX(220px)}}@keyframes sl{from{opacity:0;transform:translateX(-260px)}}@keyframes rise{from{opacity:0;transform:translateY(420px) rotate(8deg)}}
+@keyframes wid{from{clip-path:inset(0 0 0 100%)}}@keyframes wipe{from{clip-path:polygon(110% 0,140% 0,120% 100%,90% 100%)}to{clip-path:polygon(-40% 0,140% 0,120% 100%,-60% 100%)}}
+@keyframes spin{from{transform:rotate(-120deg)}}@keyframes draw{from{stroke-dashoffset:var(--L)}}
+.up{animation:up .65s cubic-bezier(.16,1,.3,1) both}.in{animation:in .5s ease both}.drop{animation:drop .6s cubic-bezier(.2,.9,.3,1) both}.zoom{animation:zoom 2.6s cubic-bezier(.15,.7,.2,1) both}.pop{animation:pop .5s cubic-bezier(.2,.9,.3,1) both}.sr{animation:sr .6s cubic-bezier(.16,1,.3,1) both}.sl{animation:sl .7s cubic-bezier(.16,1,.3,1) both}.rise{animation:rise .8s cubic-bezier(.16,1,.3,1) both}.wid{animation:wid .4s ease both}.wipe{animation:wipe .8s cubic-bezier(.3,.8,.2,1) both}

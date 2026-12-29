@@ -38,5 +38,5 @@ def write(ds,plan,OUT):
         for i,(s,suf,n) in enumerate(zip(d['stories'],('-am','','-pm'),('story_am','story','story_pm'))):
             c=build.story_cta(d,s,i); kind='reply' if c=='reply' else 'try' if c else 'none'
             h='جمعة مباركة 🤍' if s['t']=='fri' else head({'slides':[s]})
-            r[n]=dict(file=f"instagram/stories/story-{d['date']}{suf}.png",instagram='',snapchat='',whatsapp='\n\n'.join(x for x in ('*'+h+'*' if s['t']!='fri' else h,cta(kind,d['date'],'whatsapp')) if x),alt=h+((' '+s['q']+' — '+s['src']) if s['t']=='fri' else ''))
+            r[n]=dict(file=f"instagram/stories/story-{d['date']}{suf}.mp4",instagram='',snapchat='',whatsapp='\n\n'.join(x for x in ('*'+h+'*' if s['t']!='fri' else h,cta(kind,d['date'],'whatsapp')) if x),alt=h+((' '+s['q']+' — '+s['src']) if s['t']=='fri' else ''))
         json.dump(r,open(f"{OUT}/captions/{d['date']}.json",'w'),ensure_ascii=False,indent=1)
